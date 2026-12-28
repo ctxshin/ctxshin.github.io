@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="assets/symbol.png">
+<link rel="apple-touch-icon" href="assets/symbol.png">
+<title>context.shin — Dongho Shin</title>
+<meta name="description" content="Design · AI · Fashion · Performance · Tai Chi. By intention, revealed in movement.">
+<link rel="canonical" href="https://ctxshin.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="context.shin">
+<meta property="og:title" content="context.shin — Dongho Shin">
+<meta property="og:description" content="Design · AI · Fashion · Performance · Tai Chi. By intention, revealed in movement.">
+<meta property="og:url" content="https://ctxshin.com/">
+<meta property="og:image" content="https://ctxshin.com/assets/jagae-first.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="context.shin — Dongho Shin">
+<meta name="twitter:description" content="Design · AI · Fashion · Performance · Tai Chi. By intention, revealed in movement.">
+<meta name="twitter:image" content="https://ctxshin.com/assets/jagae-first.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000000; --bg2:#0b0b0c; --ink:#f2efe9; --dim:#a49e93; --faint:#6d675d;
+  --line:rgba(242,239,233,.14); --pearl:#d9c8bd; --accent:#c9a68c;
+  --serif:"Cormorant Garamond","Noto Serif KR",serif;
+  --sans:"Noto Sans KR",-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(5,5,5,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+.nav-brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;letter-spacing:.02em;min-height:40px}
+.nav-brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.nav-links{margin-left:auto;display:flex;gap:14px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.nav-links a{padding:10px 2px;position:relative;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--pearl)}
+.nav-links a:focus-visible,.nav-brand:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+html[lang="ko"] .nav-links{letter-spacing:.1em;font-size:13px}
+.lang{position:relative;margin-left:6px;padding-left:22px;border-left:1px solid var(--line)}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.18em;cursor:pointer;transition:.2s}
+.lang-btn:hover{border-color:var(--pearl);color:var(--pearl)}
+.lang-btn svg{width:15px;height:15px;flex:none}
+.lang-btn .chev{width:9px;height:9px;transition:transform .25s}
+.lang.open .lang-btn .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;background:rgba(14,14,15,.97);border:1px solid var(--line);border-radius:14px;padding:8px;display:none;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.lang.open .lang-menu{display:block}
+.lang-menu .lang-head{padding:8px 12px 6px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+.lang-opt{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;background:none;border:0;border-radius:9px;color:var(--dim);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.lang-opt:hover{background:rgba(242,239,233,.06);color:var(--ink)}
+.lang-opt .code{margin-left:auto;font-size:11px;letter-spacing:.2em;color:var(--faint)}
+.lang-opt .tick{width:14px;color:var(--pearl);font-size:13px;visibility:hidden}
+.lang-opt[aria-checked="true"]{color:var(--ink)}
+.lang-opt[aria-checked="true"] .tick{visibility:visible}
+@media(max-width:1020px){
+  .nav-in{gap:12px}
+  .nav-brand{font-size:20px;gap:10px}
+  .nav-brand img{width:30px;height:30px}
+  .nav-links{gap:10px;letter-spacing:.08em;font-size:11.5px}
+  html[lang="ko"] .nav-links{font-size:12.5px;letter-spacing:.06em}
+  .lang-btn{padding:8px 11px}
+}
+@media(max-width:860px){
+  .nav-in{flex-wrap:wrap;padding:12px 18px 6px;gap:4px 12px}
+  .nav-brand{font-size:20px}
+  .lang{margin-left:auto;padding-left:14px}
+  .lang-btn{padding:8px 12px}
+  .nav-links{order:3;flex:1 1 100%;max-width:100%;margin-left:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;font-size:10px;letter-spacing:.03em;min-width:0;border-top:1px solid var(--line);padding-top:4px}
+  html[lang="ko"] .nav-links{font-size:12.5px;letter-spacing:.03em}
+  .nav-links a{padding:9px 4px;text-align:center}
+  .nav-links a.active::after{left:14%;right:14%;bottom:3px}
+}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:120px 24px 64px max(24px,calc((100vw - 1180px)/2 + 24px))}
+.hero-lockup{width:min(340px,72vw);margin-bottom:38px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,58px);line-height:1.18;letter-spacing:.01em}
+.hero h1 em{font-style:italic;color:var(--pearl)}
+.hero-sub{margin-top:20px;max-width:460px;font-size:15.5px;color:var(--dim)}
+.hero-fields{margin-top:34px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint)}
+html[lang="ko"] .hero-fields{letter-spacing:.16em}
+.hero-cta{margin-top:42px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 26px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.14em;transition:.25s}
+html[lang="ko"] .btn{letter-spacing:.04em}
+.btn:hover{border-color:var(--pearl);color:var(--pearl)}
+.btn.solid{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.btn.solid:hover{background:var(--pearl)}
+.hero-right{position:relative;min-height:60svh;background:#eaeaea;overflow:hidden}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.hero-slide.active{opacity:1}
+.hero-right::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 14%);pointer-events:none}
+.hero-cap{position:absolute;z-index:3;right:22px;top:88px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(20,20,20,.62);text-align:right}
+.hero-cap.in{animation:heroCapIn .8s ease both}
+@keyframes heroCapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html[lang="ko"] .hero-cap{letter-spacing:.08em}
+.hero-switch{position:absolute;z-index:3;right:14px;bottom:10px;display:flex;gap:2px}
+.hero-dot{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.hero-dot span{display:block;width:26px;height:1px;background:rgba(20,20,20,.28);transition:background .3s,transform .3s}
+.hero-dot:hover span{background:rgba(20,20,20,.55)}
+.hero-dot.active span{background:rgba(20,20,20,.88);transform:scaleY(2)}
+.hero-dot:focus-visible{outline:1px solid rgba(20,20,20,.7);outline-offset:-8px}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:202px 24px 8px}
+  .hero-lockup{width:min(250px,62vw);margin-bottom:26px}
+  .hero-right{min-height:62svh;margin-top:36px}
+  .hero-right::after{background:linear-gradient(180deg,var(--bg),transparent 12%)}
+  .hero-cap{top:20px}
+}
+section{padding:110px 0}
+.page{display:none}
+.page.active{display:block;animation:pageIn .45s ease both}
+.hero.page.active{display:grid}
+section.page{min-height:100svh;padding-top:152px}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@media(max-width:860px){section.page{padding-top:216px}}
+.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:54px;border-bottom:1px solid var(--line);padding-bottom:26px}
+.sec-num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent)}
+.sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:.02em}
+.sec-head .sec-side{margin-left:auto;color:var(--faint);font-size:12px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+html[lang="ko"] .sec-head .sec-side{letter-spacing:.08em;font-size:13px}
+@media(max-width:640px){
+  .sec-head{flex-wrap:wrap;gap:8px 16px}
+  .sec-head .sec-side{flex-basis:100%;margin-left:0;white-space:normal}
+}
+.lede{max-width:680px;color:var(--dim);font-size:16px;margin-bottom:52px}
+.lede strong{color:var(--ink);font-weight:400}
+.cat{border-top:1px solid var(--line)}
+.cat:last-child{border-bottom:1px solid var(--line)}
+.cat-btn{width:100%;background:none;border:0;color:inherit;font:inherit;display:flex;align-items:baseline;gap:22px;padding:26px 4px;cursor:pointer;text-align:left;min-height:56px}
+.cat-no{font-family:var(--serif);font-size:26px;color:var(--accent);min-width:44px}
+.cat-name{font-family:var(--serif);font-size:clamp(24px,3.4vw,36px);font-weight:300;letter-spacing:.06em;line-height:1.15}
+.cat-note{display:block;margin-top:5px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+html[lang="ko"] .cat-name{letter-spacing:.02em}
+.cat-plus{margin-left:auto;font-family:var(--serif);font-size:26px;color:var(--faint);transition:transform .3s}
+.cat.open .cat-plus{transform:rotate(45deg);color:var(--pearl)}
+.cat-arrow{margin-left:auto;font-family:var(--serif);font-size:26px;color:var(--faint);transition:transform .25s,color .25s}
+a.cat-btn:hover .cat-name,a.cat-btn:hover .cat-arrow{color:var(--pearl)}
+a.cat-btn:hover .cat-arrow{transform:translateX(3px)}
+a.cat-btn:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+.cat-body{display:none;padding:4px 4px 34px 66px}
+.cat.open .cat-body{display:block}
+.cat-btn.static{cursor:default}
+.tree{list-style:none;font-size:15px;color:var(--dim)}
+.tree li{padding:7px 0;border-bottom:1px dashed rgba(242,239,233,.07)}
+.tree li:last-child{border-bottom:0}
+.tree .no{font-family:var(--serif);color:var(--pearl);margin-right:14px;font-size:16px}
+.tree .sub{padding-left:34px;color:var(--faint);font-size:14px}
+.tree .sub2{padding-left:68px;color:var(--faint);font-size:14px}
+.tree .label{color:var(--ink);letter-spacing:.02em}
+.tree .sub .label{color:var(--dim)}
+.tree .sub2 .label{color:var(--faint)}
+@media(max-width:640px){.tree .sub{padding-left:20px}.tree .sub2{padding-left:40px}}
+/* Category tree rows are links to each subcategory page */
+.tree-link{display:flex;align-items:baseline;width:100%}
+.tree-link .label{flex:1}
+.tree-arrow{margin-left:16px;color:var(--faint);font-size:14px;transition:transform .25s,color .25s}
+.tree-link:hover .label{color:var(--pearl)}
+.tree-link:hover .tree-arrow{color:var(--pearl);transform:translateX(3px)}
+.tree-link:focus-visible,.sub-back:focus-visible,.sub-crumb a:focus-visible,.sub-child:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+.sub-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+html[lang="ko"] .sub-back{letter-spacing:.08em;font-size:13px}
+.sub-back:hover{color:var(--pearl)}
+.sub-crumb{margin-top:26px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+html[lang="ko"] .sub-crumb{letter-spacing:.04em;font-size:13px}
+.sub-crumb a{color:var(--dim);padding:6px 0}
+.sub-crumb a:hover{color:var(--pearl)}
+.sub-crumb .sep{color:var(--faint)}
+.sub-crumb .here{color:var(--pearl)}
+.sub-head{margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:38px}
+.sub-no{font-family:var(--serif);font-style:italic;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--accent)}
+.sub-title{font-family:var(--serif);font-weight:300;font-size:clamp(34px,5vw,54px);line-height:1.2;letter-spacing:.02em;margin-top:14px}
+.sub-desc{max-width:640px;color:var(--dim);font-size:16px;margin-top:18px}
+.sub-sec{margin-top:56px}
+.sub-sec-title{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:26px}
+html[lang="ko"] .sub-sec-title{letter-spacing:.12em;font-size:12.5px}
+.sub-children{border-top:1px solid var(--line)}
+.sub-child{display:flex;align-items:baseline;gap:22px;padding:22px 4px;border-bottom:1px solid var(--line);min-height:56px}
+.sub-child .no{font-family:var(--serif);color:var(--accent);font-size:19px;min-width:74px}
+.sub-child .name{font-family:var(--serif);font-size:clamp(21px,3vw,27px);font-weight:300;letter-spacing:.03em}
+.sub-child .arrow{margin-left:auto;color:var(--faint);transition:transform .25s,color .25s}
+.sub-child:hover .name{color:var(--pearl)}
+.sub-child:hover .arrow{color:var(--pearl);transform:translateX(3px)}
+.sub-works.single{grid-template-columns:minmax(0,560px)}
+.sub-preparing{color:var(--dim);max-width:560px;margin-top:16px}
+.cat-desc{max-width:620px;color:var(--dim);margin-bottom:18px}
+.cat-viewall{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-bottom:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--pearl)}
+html[lang="ko"] .cat-viewall{letter-spacing:.08em;font-size:13px}
+.cat-viewall:hover{color:var(--ink)}
+.cat-viewall:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+.cat-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:16px 0 10px 68px;list-style:none}
+.cat-photos.count-3,.cat-photos.count-5{grid-template-columns:repeat(3,1fr);max-width:720px}
+.cat-photo{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.cat-photo .ph{display:block;overflow:hidden;background:#eaeaea}
+.cat-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.cat-photo:hover img{transform:scale(1.035)}
+.cat-photo .cap{display:block;margin-top:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pearl)}
+html[lang="ko"] .cat-photo .cap{letter-spacing:.1em;font-size:12px}
+@media(max-width:640px){.cat-body{padding-left:4px}.cat-photos{margin-left:0}.cat-photos.count-3,.cat-photos.count-5{grid-template-columns:1fr 1fr}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.chip{background:none;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:9px 20px;min-height:40px;font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;transition:.2s}
+html[lang="ko"] .chip{letter-spacing:.02em}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 40px}
+.work{cursor:pointer}
+.work .ph{overflow:hidden;background:var(--bg2)}
+.work img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.work:hover img{transform:scale(1.035)}
+.work-meta{display:flex;align-items:baseline;gap:14px;margin-top:20px}
+.work-code{font-size:11px;letter-spacing:.26em;color:var(--accent);text-transform:uppercase;white-space:nowrap}
+.work h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.3;margin-top:6px}
+.work p{color:var(--dim);font-size:14.5px;margin-top:8px;max-width:480px}
+.stage{display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--pearl);border:1px solid rgba(217,200,189,.35);border-radius:999px;padding:5px 14px}
+html[lang="ko"] .stage{letter-spacing:.12em;font-size:11.5px}
+.work.hide{display:none}
+@media(max-width:760px){.works{grid-template-columns:1fr;gap:48px}section{padding:76px 0}}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.stage-cell{padding:30px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stage-cell:nth-child(4n){border-right:0}
+.stage-cell:nth-child(n+5){border-bottom:0}
+.stage-cell .n{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:17px}
+.stage-cell h4{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.14em;margin:8px 0 6px}
+html[lang="ko"] .stage-cell h4{letter-spacing:.03em}
+.stage-cell p{color:var(--dim);font-size:13.5px;line-height:1.65}
+@media(max-width:860px){.stages{grid-template-columns:repeat(2,1fr)}.stage-cell:nth-child(2n){border-right:0}.stage-cell:nth-child(n+5){border-bottom:1px solid var(--line)}.stage-cell:nth-child(n+7){border-bottom:0}}
+.stages.proposal-points{grid-template-columns:repeat(2,1fr);margin-bottom:40px}
+.stages.proposal-points .stage-cell{border-bottom:0}
+.stages.proposal-points .stage-cell:nth-child(2n){border-right:0}
+@media(max-width:860px){
+  .stages.proposal-points{grid-template-columns:1fr}
+  .stages.proposal-points .stage-cell{border-right:0;border-bottom:1px solid var(--line)}
+  .stages.proposal-points .stage-cell:last-child{border-bottom:0}
+}
+.about{max-width:720px}
+.about h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.6vw,40px);line-height:1.3;margin-bottom:22px}
+.about p{color:var(--dim);margin-bottom:16px;max-width:540px}
+.about .about-ask{font-family:var(--serif);font-size:clamp(21px,2.6vw,26px);line-height:1.5;color:var(--ink);margin-top:30px}
+.about .sig{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--pearl);margin-top:26px}
+
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.channel{background:var(--bg);padding:32px 28px;min-height:150px;display:flex;flex-direction:column}
+.channel h4{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.04em}
+.channel p{color:var(--dim);font-size:13.5px;margin-top:8px;flex:1}
+.channel .soon{margin-top:18px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+html[lang="ko"] .channel .soon{letter-spacing:.1em}
+@media(max-width:860px){.channels{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.channels{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.foot .b{font-family:var(--serif);font-size:20px}
+.foot .c{margin-left:auto;color:var(--faint);font-size:12.5px;letter-spacing:.08em;text-align:right}
+.lb{position:fixed;inset:0;z-index:100;background:#050505;display:none;overflow-y:auto;padding:22px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lb.on{display:block}
+.lb figure{width:100%;max-width:min(620px,94vw);min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.lb figure>*{flex:none}
+.lb.has-films figure{max-width:min(1080px,96vw)}
+.lb-media{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start;justify-items:center}
+.lb.has-films .lb-media{grid-template-columns:minmax(0,1fr) auto}
+#lbImg{max-height:76svh;max-width:100%;width:auto;margin:0 auto;object-fit:contain}
+.lb.has-films #lbImg{max-height:72svh}
+.lb figcaption{text-align:center;justify-self:stretch}
+.lb.has-films figcaption{grid-column:1}
+.lb.has-films .lb-films{grid-column:2;grid-row:1/span 2}
+.lb .t{font-family:var(--serif);font-size:24px}
+.lb .d{color:var(--dim);font-size:14px;margin-top:6px;max-width:680px;margin-left:auto;margin-right:auto}
+.lb-close{position:fixed;z-index:6;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,10,10,.6);color:var(--ink);font-size:20px;cursor:pointer}
+.lb-close:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+/* Detail view: the large image beside its related film(s) on desktop,
+   stacked image-then-film on phones. Films never autoplay — tapping
+   the play disc starts them with sound, as in the FILMS section. */
+.lb-films{display:none}
+.lb.has-films .lb-films{display:block}
+.lb-films-title{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
+.lb .films-row{display:grid;overflow:visible;margin:0;padding:0;gap:18px;justify-content:center}
+.lb .films-row.count-1{grid-template-columns:min(300px,84vw)}
+.lb .films-row.count-2{grid-template-columns:repeat(2,min(232px,40vw))}
+.lb .film-card{flex:none;min-width:0}
+.lb .film-card h3{font-size:19px}
+@media(max-width:860px){
+  .lb{padding:16px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .lb.has-films .lb-media{grid-template-columns:minmax(0,1fr)}
+  .lb.has-films .lb-films{grid-column:1;grid-row:auto}
+  .lb.has-films #lbImg{max-height:54svh}
+  .lb .films-row.count-1,.lb .films-row.count-2{grid-template-columns:min(300px,84vw)}
+}
+/* Small play mark on cards whose detail view carries a film */
+.work-play{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(242,239,233,.55);background:rgba(5,5,5,.55);backdrop-filter:blur(4px);display:grid;place-items:center;pointer-events:none}
+.work-play .tri{width:0;height:0;border-left:10px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.cat-photo .work-play{top:8px;right:8px;width:28px;height:28px}
+.cat-photo .work-play .tri{border-left-width:7px;border-top-width:4.5px;border-bottom-width:4.5px;margin-left:2px}
+/* AI concept mark + symbol watermark — auto-applied to every design photo
+   (any .ph container or [data-ai-mark] element; see markPhotos() in script) */
+.ph{position:relative}
+.ai-mark{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:8px;pointer-events:none}
+.ai-mark .ai-sym{width:26px;height:26px;border-radius:50%;object-fit:cover;opacity:.82;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ai-mark .ai-tag{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,239,233,.92);background:rgba(8,8,8,.55);border:1px solid rgba(242,239,233,.22);border-radius:999px;padding:4px 10px 4px 12px;backdrop-filter:blur(4px);white-space:nowrap}
+.ai-mark.lg{left:18px;bottom:16px}
+.ai-mark.lg .ai-sym{width:34px;height:34px}
+.ai-mark.lg .ai-tag{font-size:10.5px;padding:5px 12px 5px 14px}
+.cat-photo .ai-mark{left:9px;bottom:9px;gap:6px}
+.cat-photo .ai-mark .ai-sym{width:20px;height:20px}
+.cat-photo .ai-mark .ai-tag{font-size:8.5px;padding:3px 8px 3px 10px}
+.lb-ph{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+/* FILMS — vertical 9:16 cards on the home page below the hero, and
+   again inside the 1.1.1.1 Jagae category. The combined film leads,
+   followed by the four colours; a sideways swipe row on phones.
+   Tap plays with sound. */
+.home-films{display:none;background:var(--bg2);border-top:1px solid var(--line);scroll-margin-top:84px}
+.home-films.active{display:block}
+.films-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.film-card{min-width:0}
+.film-card.featured .film-ph{border-color:rgba(217,200,189,.55)}
+.film-ph{aspect-ratio:9/16;background:#050505;overflow:hidden;border:1px solid var(--line)}
+.film-ph video{width:100%;height:100%;object-fit:cover;display:block}
+.film-play{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.38));border:0;cursor:pointer;color:var(--ink);font:inherit}
+.film-play .disc{width:58px;height:58px;border-radius:50%;border:1px solid rgba(242,239,233,.55);background:rgba(5,5,5,.45);backdrop-filter:blur(4px);display:grid;place-items:center;transition:.25s}
+.film-play .tri{width:0;height:0;border-left:13px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px;transition:.25s}
+.film-play:hover .disc{background:var(--pearl)}
+.film-play:hover .tri{border-left-color:#111}
+.film-play:focus-visible{outline:1px solid var(--pearl);outline-offset:-6px}
+.film-card.started .film-play{display:none}
+.film-card.started .ai-mark{bottom:54px}
+.film-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-top:16px}
+.film-meta .work-code{letter-spacing:.14em;font-size:10.5px}
+.film-dur{margin-left:auto;font-size:11px;letter-spacing:.2em;color:var(--faint);white-space:nowrap}
+.film-card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;margin-top:6px}
+.films-hint{display:none;color:var(--faint);font-size:12.5px;margin-top:2px}
+.films-more{margin-top:30px;margin-bottom:0}
+@media(max-width:1080px) and (min-width:861px){
+  .films-row{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .home-films{scroll-margin-top:136px}
+  .films-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -24px;padding:0 24px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .films-row::-webkit-scrollbar{display:none}
+  .film-card{flex:0 0 min(72vw,300px);scroll-snap-align:start}
+  .films-hint{display:block}
+}
+.reveal{transform:translateY(14px);transition:transform .8s ease}
+.reveal.in{transform:none}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.work img,.hero-slide,.cat-photo img{transition:none}.hero-cap.in{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="nav-brand" href="#home" data-page-link="home"><img src="assets/symbol.png" data-alt="altSymbol" alt="context.shin symbol">context.shin</a>
+    <div class="nav-links">
+      <a href="#home" data-page-link="home" class="active" aria-current="page" data-t="navHome">Home</a>
+      <a href="#films" data-page-link="films" data-t="navFilms">Films</a>
+      <a href="#categories" data-page-link="categories" data-t="navCategories">Categories</a>
+      <a href="#designs" data-page-link="designs" data-t="navDesigns">Designs</a>
+      <a href="#proposals" data-page-link="proposals" data-t="navProposals">Concept Proposals</a>
+      <a href="#process" data-page-link="process" data-t="navProcess">Process</a>
+      <a href="#about" data-page-link="about" data-t="navAbout">About</a>
+      <a href="#contact" data-page-link="contact" data-t="navContact">Contact</a>
+    </div>
+    <div class="lang" id="langBox">
+      <button class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Language">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+        <span id="langCur">EN</span>
+        <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" aria-label="Language">
+        <div class="lang-head" data-t="langHead">Language</div>
+        <button class="lang-opt" role="menuitemradio" aria-checked="true" data-lang="en"><span class="tick">✓</span>English<span class="code">EN</span></button>
+        <button class="lang-opt" role="menuitemradio" aria-checked="false" data-lang="ko"><span class="tick">✓</span>한국어<span class="code">KO</span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero page active" id="home" data-page="home">
+  <div class="hero-left">
+    <img class="hero-lockup" src="assets/lockup.png" data-alt="altLockup" alt="Mother-of-pearl C and S symbol, context.shin">
+    <h1 data-t="heroH1">By intention,<br><em>revealed in movement.</em></h1>
+    <p class="hero-sub" data-t="heroSub">Designing with AI and proving each idea with real samples — a record of ideas becoming real.</p>
+    <p class="hero-fields" data-t="fields">Design · AI · Fashion · Performance · Tai Chi</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#designs" data-page-link="designs" data-t="ctaWorks">View designs</a>
+      <a class="btn" href="#categories" data-page-link="categories" data-t="ctaMap">Categories</a>
+    </div>
+  </div>
+  <div class="hero-right" id="heroRight" data-ai-mark="lg">
+    <img class="hero-slide active" src="assets/jagae-first.webp" data-alt="altHero" alt="The first jagae shoe concept: a mother-of-pearl peony on the toe of a black boot, a crane with clouds and waves at the heel">
+    <img class="hero-slide" src="assets/jagae-boot-fedora.webp" data-alt="altHero2" alt="A black boot and fedora with mother-of-pearl peonies, waves, medallions, and patterned bands" aria-hidden="true">
+    <p class="hero-cap in" id="heroCap">1.1.1.1 Jagae — The first shoe<br>AI concept, sample in progress</p>
+    <div class="hero-switch" id="heroSwitch" role="group" aria-label="Representative images">
+      <button class="hero-dot active" type="button" data-hero-slide="0" aria-label="Show the first jagae shoe" aria-current="true"><span></span></button>
+      <button class="hero-dot" type="button" data-hero-slide="1" aria-label="Show the jagae boot and fedora"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section id="films" class="home-films" data-page="home">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">1.1.1.1</span><h2 data-t="filmsH">Films</h2><span class="sec-side" data-t="filmsSide">Jagae EP.01 · Five films</span></div>
+    <div class="films-row" id="homeFilms"></div>
+    <p class="films-hint" data-t="filmsHint">Swipe sideways for all five films</p>
+    <a class="cat-viewall films-more" href="#cat-1.1.1.1" data-cat-link="1.1.1.1"><span data-t="filmsCatLink">1.1.1.1 Jagae — view in its category</span><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section id="categories" class="page" data-page="categories">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 data-t="mapH">Categories</h2><span class="sec-side" data-t="mapSide">Categories 1–5</span></div>
+    <p class="lede reveal" data-t="mapLede">Every piece of work at context.shin is filed under a number. <strong>From design and concept proposals to people, movement, and context</strong> — open a number to unfold the map.</p>
+    <div id="cats"></div>
+  </div>
+</section>
+
+<section id="subpage" class="page" data-page="sub">
+  <div class="wrap" id="subContent"></div>
+</section>
+
+<section id="designs" class="page" data-page="designs" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-t="worksH">Designs</h2><span class="sec-side" data-t="worksSide">Ten studies</span></div>
+    <p class="lede reveal" data-t="worksLede">Not finished products, but <strong>where each idea stands today</strong>. Every image is an AI concept; real-sample testing follows.</p>
+    <div class="filters" id="filters"></div>
+    <div class="works" id="worksGrid"></div>
+  </div>
+</section>
+
+<section id="proposals" class="page" data-page="proposals">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2 data-t="proposalsH">Concept Proposals</h2><span class="sec-side" data-t="proposalsSide">Unofficial · Not for sale</span></div>
+    <p class="lede reveal" data-t="proposalsLede">Concepts proposed to brands — <strong>unofficial proposals, not official collaborations and not for sale</strong>.</p>
+    <div class="stages proposal-points reveal">
+      <div class="stage-cell"><div class="n">01</div><h4 data-t="propP1H">UNOFFICIAL</h4><p data-t="propP1">A proposal from context.shin, not an official collaboration with the brand.</p></div>
+      <div class="stage-cell"><div class="n">02</div><h4 data-t="propP2H">NOT FOR SALE</h4><p data-t="propP2">These concepts are not products and are not offered for sale.</p></div>
+    </div>
+    <span class="stage" data-t="subSoon">Images &amp; records coming soon</span>
+    <p class="sub-preparing" data-t="subPreparing">This page is being prepared. The record will accumulate here.</p>
+  </div>
+</section>
+
+<section id="process" class="page" data-page="process" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2 data-t="processH">Process</h2><span class="sec-side" data-t="processSide">Eight stages</span></div>
+    <p class="lede reveal" data-t="processLede">From the first image to a product, in eight stages. <strong>Failed versions stay on record</strong>, with one line on why they were set aside.</p>
+    <div class="stages reveal" id="stages"></div>
+  </div>
+</section>
+
+<section id="about" class="page" data-page="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2 data-t="aboutH">About</h2><span class="sec-side" data-t="aboutSide">Dongho Shin</span></div>
+    <div class="about">
+      <div class="reveal">
+        <h3 data-t="aboutName">Dongho Shin,<br>Seoul.</h3>
+        <p data-t="aboutP1">There are endless ways to use AI.<br>You could chase money with it, but now is the time to look beyond that.</p>
+        <p data-t="aboutP2">We live in an age where imagination alone can bring something into being.<br>Through AI, you can express yourself more freely,<br>and perhaps discover the true self you never knew.</p>
+        <p class="about-ask" data-t="aboutP3">What are you imagining right now?<br>And who are you?</p>
+        <p class="sig">— context.shin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="page" data-page="contact" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">06</span><h2 data-t="channelsH">Contact</h2><span class="sec-side" data-t="channelsSide">Where to follow</span></div>
+    <p class="lede reveal" data-t="channelsLede">This page is home base. Short updates live on each channel; the long record accumulates on the blog.</p>
+    <div class="channels reveal" id="channelGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/symbol.png" alt="">
+    <div>
+      <div class="b">context.shin</div>
+      <div style="color:var(--faint);font-size:12.5px" data-t="footSub">CONTEXT SHIN — Dongho Shin · Seoul</div>
+    </div>
+    <div class="c"><span data-t="footFields">Design · AI · Fashion</span><br>© 2026 Dongho Shin</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="View work larger">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <figure>
+    <div class="lb-media">
+      <div class="lb-ph" data-ai-mark="lg"><img id="lbImg" src="assets/symbol.png" alt=""></div>
+      <figcaption><div class="t" id="lbTitle"></div><div class="d" id="lbDesc"></div></figcaption>
+      <div class="lb-films" id="lbFilmsBox">
+        <div class="lb-films-title" id="lbFilmsTitle">Films</div>
+        <div class="films-row" id="lbFilms"></div>
+      </div>
+    </div>
+  </figure>
+</div>
+
+<script>
+var LANG='en';
+var T={
+en:{
+  title:"context.shin — Dongho Shin",
+  meta:"Design · AI · Fashion · Performance · Tai Chi. By intention, revealed in movement.",
+  navHome:"Home",navFilms:"Films",navCategories:"Categories",navDesigns:"Designs",navProposals:"Concept Proposals",navProcess:"Process",navAbout:"About",navContact:"Contact",
+  filmsH:"Films",filmsSide:"Jagae EP.01 · Five films",
+  filmsHint:"Swipe sideways for all five films",
+  filmsCatLink:"1.1.1.1 Jagae — view in its category",
+  filmPlay:"Play with sound: ",filmSec:"8 sec",
+  langHead:"Language",langLabel:"Language",
+  altSymbol:"context.shin symbol",
+  altLockup:"Mother-of-pearl C and S symbol, context.shin",
+  altHero:"The first jagae shoe concept: a mother-of-pearl peony on the toe of a black boot, a crane with clouds and waves at the heel",
+  altHero2:"A black boot and fedora with mother-of-pearl peonies, waves, medallions, and patterned bands",
+  heroH1:"By intention,<br><em>revealed in movement.</em>",
+  heroSub:"Designing with AI and proving each idea with real samples — a record of ideas becoming real.",
+  fields:"Design · AI · Fashion · Performance · Tai Chi",
+  ctaWorks:"View designs",ctaMap:"Categories",
+  heroCap:"1.1.1.1 Jagae — The first shoe<br>AI concept, sample in progress",
+  heroCap2:"1.1.1.1 · 1.2.1.1 Jagae — Boot &amp; Fedora<br>Medallion × patterned band, AI concept",
+  heroSwitchLabel:"Representative images",
+  heroSlide1:"Show the first jagae shoe",
+  heroSlide2:"Show the jagae boot and fedora",
+  mapH:"Categories",mapSide:"Categories 1–5",
+  mapLede:"Every piece of work at context.shin is filed under a number. <strong>From design and concept proposals to people, movement, and context</strong> — open a number to unfold the map.",
+  worksH:"Designs",worksSide:"Ten studies",
+  worksLede:"Not finished products, but <strong>where each idea stands today</strong>. Every image is an AI concept; real-sample testing follows.",
+  proposalsH:"Concept Proposals",proposalsSide:"Unofficial · Not for sale",
+  proposalsLede:"Concepts proposed to brands — <strong>unofficial proposals, not official collaborations and not for sale</strong>.",
+  propP1H:"UNOFFICIAL",propP1:"A proposal from context.shin, not an official collaboration with the brand.",
+  propP2H:"NOT FOR SALE",propP2:"These concepts are not products and are not offered for sale.",
+  processH:"Process",processSide:"Eight stages",
+  processLede:"From the first image to a product, in eight stages. <strong>Failed versions stay on record</strong>, with one line on why they were set aside.",
+  aboutH:"About",aboutSide:"Dongho Shin",aboutName:"Dongho Shin,<br>Seoul.",
+  aboutP1:"There are endless ways to use AI.<br>You could chase money with it, but now is the time to look beyond that.",
+  aboutP2:"We live in an age where imagination alone can bring something into being.<br>Through AI, you can express yourself more freely,<br>and perhaps discover the true self you never knew.",
+  aboutP3:"What are you imagining right now?<br>And who are you?",
+  channelsH:"Contact",channelsSide:"Where to follow",
+  channelsLede:"This page is home base. Short updates live on each channel; the long record accumulates on the blog.",
+  footSub:"CONTEXT SHIN — Dongho Shin · Seoul",
+  footFields:"Design · AI · Fashion",
+  lbLabel:"View work larger",lbClose:"Close",soon:"Coming soon",
+  backCats:"Back to categories",subChildren:"Sub-categories",subWorks:"Designs in this category",subSoon:"Images & records coming soon",subPreparing:"This page is being prepared. The record will accumulate here.",
+  viewCatAll:"View all in this category"
+},
+ko:{
+  title:"context.shin — 신동호",
+  meta:"디자인 · AI · 패션 · 공연 · 태극권. 의념으로, 움직임으로 드러낸다.",
+  navHome:"홈",navFilms:"영상",navCategories:"카테고리",navDesigns:"디자인",navProposals:"컨셉트 제안",navProcess:"과정",navAbout:"소개",navContact:"연락",
+  filmsH:"영상",filmsSide:"자개 EP.01 · 영상 다섯 개",
+  filmsHint:"옆으로 넘기면 다섯 영상을 모두 볼 수 있습니다",
+  filmsCatLink:"1.1.1.1 자개 카테고리에서 보기",
+  filmPlay:"소리와 함께 재생: ",filmSec:"8초",
+  langHead:"언어",langLabel:"언어 선택",
+  altSymbol:"context.shin 심볼",
+  altLockup:"자개 재질의 C와 S 심볼, context.shin",
+  altHero:"검정 부츠 앞코에 자개 모란, 뒤꿈치에 학과 구름·파도 문양을 얹은 첫 번째 자개 구두 시안",
+  altHero2:"자개 모란과 파도, 메달리온, 문양 밴드를 얹은 검정 부츠와 페도라 시안",
+  heroH1:"의념으로,<br><em>움직임으로 드러낸다.</em>",
+  heroSub:"AI와 함께 디자인하고 실제 샘플로 검증하는 과정 — 아이디어가 실물이 되어가는 기록.",
+  fields:"디자인 · AI · 패션 · 공연 · 태극권",
+  ctaWorks:"대표 디자인 보기",ctaMap:"카테고리 지도",
+  heroCap:"1.1.1.1 자개 — 첫 번째 구두<br>AI 시안, 샘플 검증 중",
+  heroCap2:"1.1.1.1 · 1.2.1.1 자개 — 부츠와 페도라<br>메달리온 × 문양 밴드, AI 시안",
+  heroSwitchLabel:"대표 이미지",
+  heroSlide1:"첫 번째 자개 구두 보기",
+  heroSlide2:"자개 부츠와 페도라 보기",
+  mapH:"카테고리",mapSide:"카테고리 1–5",
+  mapLede:"context.shin의 모든 작업은 번호를 달고 쌓입니다. <strong>디자인과 컨셉트 제안에서 시작해 사람, 움직임, 맥락으로</strong> — 번호를 눌러 지도를 펼쳐 보세요.",
+  worksH:"디자인",worksSide:"열 가지 시안",
+  worksLede:"완성품이 아니라 <strong>과정의 현재 위치</strong>를 보여줍니다. 모든 이미지는 AI 시안이며, 실물 샘플 검증이 이어지는 중입니다.",
+  proposalsH:"컨셉트 제안",proposalsSide:"비공식 · 판매용 아님",
+  proposalsLede:"브랜드에 제안하는 콘셉트입니다. <strong>비공식 제안이며, 공식 협업이 아니고 판매용도 아닙니다.</strong>",
+  propP1H:"비공식 제안",propP1:"브랜드와의 공식 협업이 아닌, context.shin의 제안입니다.",
+  propP2H:"판매용 아님",propP2:"이 콘셉트들은 상품이 아니며 판매하지 않습니다.",
+  processH:"만드는 과정",processSide:"여덟 단계",
+  processLede:"첫 이미지에서 상품까지, 여덟 단계. <strong>실패한 버전도 지우지 않고</strong> 왜 버렸는지 한 줄로 남깁니다.",
+  aboutH:"소개",aboutSide:"신동호",aboutName:"신동호,<br>서울.",
+  aboutP1:"AI를 활용하는 방법은 무궁무진합니다.<br>돈을 좇을 수도 있지만, 이제는 그 너머를 바라볼 때입니다.",
+  aboutP2:"상상만으로도 무언가를 만들어낼 수 있는 시대.<br>AI를 통해 자신을 더 자유롭게 표현하고,<br>미처 몰랐던 진정한 나를 발견할 수도 있습니다.",
+  aboutP3:"당신은 지금 어떤 상상을 하고 있습니까?<br>그리고 당신은 어떤 사람입니까?",
+  channelsH:"연락",channelsSide:"팔로우",
+  channelsLede:"이 페이지가 본진입니다. 짧은 과정은 각 채널에서, 긴 기록은 블로그에 쌓입니다.",
+  footSub:"CONTEXT SHIN — 신동호 · 서울",
+  footFields:"디자인 · AI · 패션",
+  lbLabel:"작품 크게 보기",lbClose:"닫기",soon:"준비 중",
+  backCats:"카테고리로 돌아가기",subChildren:"하위 카테고리",subWorks:"이 카테고리의 디자인",subSoon:"이미지와 기록 준비 중",subPreparing:"이 페이지는 준비 중입니다. 기록이 이곳에 쌓일 예정입니다.",
+  viewCatAll:"이 카테고리 전체 보기"
+}};
+var CATS=[
+ {no:"1",name:{en:"DESIGN",ko:"디자인"},
+  desc:{en:"How a product travels from idea to sample, crowdfunding, and release. Each work carries a number that descends from the broad category to the specific one.",
+        ko:"제품이 아이디어에서 샘플, 펀딩, 상품화까지 가는 과정. 큰 분류에서 작은 분류로 내려가는 번호를 답니다."},
+  tree:[
+   ["1.1","Shoes","구두"],
+   ["1.1.1","Accessories","악세사리","sub"],
+   ["1.1.1.1","Jagae — mother-of-pearl light on boots","자개 — 부츠 위 자개의 빛","sub2"],
+   ["1.1.1.2","Collar · Bow Tie","카라 · 나비넥타이","sub2"],
+   ["1.2","Hats","모자"],
+   ["1.2.1","Accessories","악세사리","sub"],
+   ["1.2.1.1","Jagae — Gat · Fedora","자개 — 갓 · 페도라","sub2"],
+   ["1.2.2","Hood · M65","후드 · M65","sub"],
+   ["1.3","Mask · Neck Warmer (exploring)","마스크 · 목토시 (탐색 중)"]]},
+ {no:"2",link:"2",name:{en:"CONCEPT PROPOSALS",ko:"컨셉트 제안"},
+  note:{en:"Unofficial brand concepts, not for sale",ko:"비공식 제안, 판매용 아님"},
+  desc:{en:"Unofficial concepts proposed to brands — not official collaborations and not for sale. Kept apart from the designs actually being made.",
+        ko:"브랜드에 제안하는 비공식 콘셉트입니다. 공식 협업이 아니며 판매용도 아닙니다. 실제로 만드는 디자인과는 분리해 둡니다."},
+  tree:[]},
+ {no:"3",name:{en:"PEOPLE",ko:"사람"},
+  desc:{en:"Growing friends and acquaintances into influencers, together. Filed person by person, and within each person, seen from several angles.",
+        ko:"친구와 지인을 인플루언서로 함께 성장시키는 과정. 사람별로 나누고, 한 사람 안에서는 여러 각도로 소개합니다."},
+  tree:[
+   ["3.1","PEOPLE 01 — The First Person","첫 번째 사람"],
+   ["3.2","PEOPLE 02 — The Second Person","두 번째 사람"],
+   ["—","LOOK · LIFE · WORK · MOVE · VOICE · GROWTH","룩 · 일상 · 일 · 움직임 · 목소리 · 성장","sub"]]},
+ {no:"4",hidden:true,name:{en:"MOVEMENT",ko:"움직임"},
+  desc:{en:"Tai chi and performance — the boundary where body and clothing meet. Precise recreation of the Yang-style form, and the record of checking it.",
+        ko:"태극권과 공연, 몸과 옷이 만나는 경계. 양가 태극권 투로의 정확한 재현과 검수 기록."},
+  tree:[
+   ["4.1","Tai Chi — Yang-style 94 Forms","태극권 — 양가 94절 재현"],
+   ["4.2","Performance","공연"]]},
+ {no:"5",name:{en:"CONTEXT",ko:"맥락"},
+  desc:{en:"Materials, streets, exhibitions, scenes from fashion. Where working with AI went wrong, where it was fixed, and the seeds of the next project.",
+        ko:"재료, 거리, 전시, 패션에서 본 장면. AI와 협업하며 틀린 지점과 고친 지점, 다음 프로젝트의 씨앗."},
+  tree:[
+   ["5.1","Material Notes","재료 노트"],
+   ["5.2","Street · Exhibitions","거리 · 전시"],
+   ["5.3","Working with AI","AI 협업 기록"]]}
+];
+/* Every numbered category (except the hidden Movement branch) has its
+   own page, reached by tapping its row in the category tree. */
+var SUBCATS={
+ "1":{name:{en:"DESIGN",ko:"디자인"},desc:{en:"How a product travels from idea to sample, crowdfunding, and release. Each work carries a number that descends from the broad category to the specific one.",ko:"제품이 아이디어에서 샘플, 펀딩, 상품화까지 가는 과정. 큰 분류에서 작은 분류로 내려가는 번호를 답니다."}},
+ "1.1":{name:{en:"Shoes",ko:"구두"},desc:{en:"The first field of context.shin. Accessories that change the ankle of a boot — jagae light, a shirt collar, a bow tie — live under this number.",ko:"context.shin의 첫 번째 영역. 부츠 발목을 바꾸는 악세사리 — 자개의 빛, 셔츠 카라, 나비넥타이 — 가 이 번호 아래에 쌓입니다."}},
+ "1.1.1":{name:{en:"Shoe Accessories",ko:"구두 악세사리"},desc:{en:"Pieces made to be attached to shoes. The jagae and collar studies are the record of making, testing, and revising them for real.",ko:"구두에 붙이는 악세사리. 자개와 카라 시안은 실제로 만들어 보고 고쳐 가는 기록입니다."}},
+ "1.1.1.1":{name:{en:"Jagae — Mother-of-Pearl Light on Boots",ko:"자개 — 부츠 위 자개의 빛"},desc:{en:"Laying the light of Korean mother-of-pearl over a black boot. It began with a peony on the toe and a crane over clouds and waves at the heel.",ko:"한국 전통 자개의 빛을 검정 부츠 위에 얹는 작업. 앞코의 모란과 뒤꿈치의 학·구름·파도에서 시작했습니다."}},
+ "1.1.1.2":{name:{en:"Collar · Bow Tie",ko:"카라 · 나비넥타이"},desc:{en:"A shirt collar wrapped around the ankle of a shoe, a bow tie where the button would be. Materials and colors are being tried one at a time.",ko:"셔츠 카라를 구두 발목에 두르고 단추 자리에 나비넥타이를 다는 작업. 재질과 색을 하나씩 바꿔 가며 보고 있습니다."}},
+ "1.2":{name:{en:"Hats",ko:"모자"},desc:{en:"The jagae language carried onto hats, and the detachable M65 hood. Gat, fedora, and hood studies live under this number.",ko:"자개의 언어를 모자로 옮긴 작업과 분리형 M65 후드. 갓과 페도라, 후드 시안이 이 번호 아래에 쌓입니다."}},
+ "1.2.1":{name:{en:"Hat Accessories",ko:"모자 악세사리"},desc:{en:"Pieces for hats — beginning with jagae laid over a gat and a fedora.",ko:"모자를 위한 악세사리. 갓과 페도라 위에 자개를 얹는 작업에서 시작합니다."}},
+ "1.2.1.1":{name:{en:"Jagae — Gat · Fedora",ko:"자개 — 갓 · 페도라"},desc:{en:"The same mother-of-pearl peony, crane, and waves on a traditional gat and on a black wool-felt fedora.",ko:"전통 갓과 검정 울 펠트 페도라 위에 같은 자개 모란과 학, 파도를 얹은 시안입니다."}},
+ "1.2.2":{name:{en:"Hood · M65",ko:"후드 · M65"},desc:{en:"A detachable hood based on the M65. The front panel, fur, and materials are being revised piece by piece.",ko:"M65를 바탕으로 한 분리형 후드. 앞섬과 퍼, 재질을 부분별로 고쳐 가고 있습니다."}},
+ "1.3":{name:{en:"Mask · Neck Warmer",ko:"마스크 · 목토시"},desc:{en:"Hard leather for the mask, a softer material around the neck — still exploring a form that rests on the bridge of the nose.",ko:"마스크 부분은 하드한 가죽, 목부분은 부드러운 재질로. 콧등에 걸치는 형태를 탐색 중입니다."}},
+ "2":{name:{en:"CONCEPT PROPOSALS",ko:"컨셉트 제안"},desc:{en:"Unofficial concepts proposed to brands — not official collaborations and not for sale. Kept apart from the designs actually being made.",ko:"브랜드에 제안하는 비공식 콘셉트입니다. 공식 협업이 아니며 판매용도 아닙니다. 실제로 만드는 디자인과는 분리해 둡니다."}},
+ "3":{name:{en:"PEOPLE",ko:"사람"},desc:{en:"Growing friends and acquaintances into influencers, together. Filed person by person, and within each person, seen from several angles.",ko:"친구와 지인을 인플루언서로 함께 성장시키는 과정. 사람별로 나누고, 한 사람 안에서는 여러 각도로 소개합니다."}},
+ "3.1":{name:{en:"PEOPLE 01 — The First Person",ko:"첫 번째 사람"},desc:{en:"The first person. Look, life, work, movement, voice, and growth — seen from several angles as the record begins.",ko:"첫 번째 사람. 룩과 일상, 일, 움직임, 목소리, 성장을 여러 각도로 소개하는 기록이 시작될 자리입니다."}},
+ "3.2":{name:{en:"PEOPLE 02 — The Second Person",ko:"두 번째 사람"},desc:{en:"The second person. Look, life, work, movement, voice, and growth — seen from several angles as the record begins.",ko:"두 번째 사람. 룩과 일상, 일, 움직임, 목소리, 성장을 여러 각도로 소개하는 기록이 시작될 자리입니다."}},
+ "5":{name:{en:"CONTEXT",ko:"맥락"},desc:{en:"Materials, streets, exhibitions, scenes from fashion. Where working with AI went wrong, where it was fixed, and the seeds of the next project.",ko:"재료, 거리, 전시, 패션에서 본 장면. AI와 협업하며 틀린 지점과 고친 지점, 다음 프로젝트의 씨앗."}},
+ "5.1":{name:{en:"Material Notes",ko:"재료 노트"},desc:{en:"Notes on materials — what was tried, what failed, and what to try next.",ko:"재료에 대한 노트. 무엇을 시도했고, 무엇이 안 됐고, 다음에 무엇을 볼지 남깁니다."}},
+ "5.2":{name:{en:"Street · Exhibitions",ko:"거리 · 전시"},desc:{en:"Scenes from the street and exhibitions — where the next idea comes from.",ko:"거리와 전시에서 본 장면들. 다음 아이디어가 오는 자리입니다."}},
+ "5.3":{name:{en:"Working with AI",ko:"AI 협업 기록"},desc:{en:"Where working with AI went wrong, where it was fixed, and what was learned each time.",ko:"AI와 협업하며 틀린 지점과 고친 지점, 그때마다 배운 것을 남깁니다."}}
+};
+var WORKS=[
+ {img:"assets/jagae-first.webp",code:"1.1.1.1 · Jagae EP.01",cat:"shoes",light:true,films:["black","combined"],short:{en:"Jagae EP.01",ko:"자개 EP.01"},
+  title:{en:"The First Jagae Shoe — Peony and Crane",ko:"첫 번째 자개 구두 — 모란과 학"},
+  desc:{en:"The first concept, where everything began. A mother-of-pearl peony on the toe of a black boot; a crane with clouds and waves at the heel.",
+        ko:"모든 작업의 시작이 된 첫 시안. 검정 부츠 앞코에 자개 모란을, 뒤꿈치에 학과 구름·파도를 얹었습니다."},
+  stage:{en:"Origin",ko:"시작점"}},
+ {img:"assets/jagae-cherry.webp",code:"1.1.1.1 · Jagae — Cherry",cat:"shoes",light:true,films:["cherry"],short:{en:"Cherry boot",ko:"체리색 부츠"},
+  title:{en:"The Cherry Jagae Boot — Peony and Crane",ko:"체리색 자개 부츠 — 모란과 학"},
+  desc:{en:"The first jagae shoe in cherry red, with the mother-of-pearl reduced. A peony branch spreads over the toe, while a crane crosses clouds and waves at the heel.",
+        ko:"첫 번째 자개 구두를 체리색으로 바꾸고 자개 양을 줄인 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지릅니다."},
+  stage:{en:"AI concept",ko:"AI 시안"}},
+ {img:"assets/jagae-black-pair.webp",code:"1.1.1.1 · Jagae — Black Pair",cat:"shoes",light:true,films:["black"],short:{en:"Black pair",ko:"검정 한 켤레"},
+  title:{en:"A Pair of Black Jagae Boots — Peony, Crane, and Waves",ko:"검정 자개 부츠 한 켤레 — 모란과 학, 파도"},
+  desc:{en:"A pair of black lace-up boots. A mother-of-pearl peony branch runs across the toe, a crane crosses clouds and waves at the heel, and geometric jagae bands curve between them.",
+        ko:"검정 레이스업 부츠 한 켤레. 앞코에는 자개 모란 가지가 이어지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 기하 문양 자개 띠가 곡선으로 연결합니다."},
+  stage:{en:"AI concept",ko:"AI 시안"}},
+ {img:"assets/jagae-white.webp",code:"1.1.1.1 · Jagae — White",cat:"shoes",light:true,films:["white"],short:{en:"White boot",ko:"흰색 부츠"},
+  title:{en:"The White Jagae Boot — Peony and Crane",ko:"흰색 자개 부츠 — 모란과 학"},
+  desc:{en:"The jagae boot in white, with the mother-of-pearl kept light. A peony branch spreads over the toe, a crane crosses clouds and waves at the heel, and a narrow geometric jagae band curves between them.",
+        ko:"자개 양을 줄인 흰색 부츠 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 좁은 기하 문양 자개 띠가 곡선으로 연결합니다."},
+  stage:{en:"AI concept",ko:"AI 시안"}},
+ {img:"assets/jagae-yellow.webp",code:"1.1.1.1 · Jagae — Yellow",cat:"shoes",light:true,films:["yellow"],short:{en:"Yellow boot",ko:"노랑 부츠"},
+  title:{en:"The Yellow Jagae Boot — Peony and Crane",ko:"노랑 자개 부츠 — 모란과 학"},
+  desc:{en:"The jagae boot in yellow, with the mother-of-pearl kept light. A peony branch spreads over the toe, a crane crosses clouds and waves at the heel, and a narrow geometric jagae band curves between them.",
+        ko:"자개 양을 줄인 노랑 부츠 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 좁은 기하 문양 자개 띠가 곡선으로 연결합니다."},
+  stage:{en:"AI concept",ko:"AI 시안"}},
+ {img:"assets/collar-bowtie.webp",code:"1.1.1.2 · Collar · Bow Tie",cat:"shoes",short:{en:"Denim collar · Bow tie",ko:"데님 카라 · 나비넥타이"},
+  title:{en:"A Denim Collar and a White Bow Tie",ko:"데님 카라와 흰 나비넥타이"},
+  desc:{en:"An indigo denim shirt collar wrapped around the ankle of a black boot, a white bow tie where the button would be, and white ribbon laces running down from it. The representative image for the collar and bow tie category.",
+        ko:"검정 부츠 발목에 인디고 데님 셔츠 카라를 두르고, 단추 자리에는 흰 나비넥타이를, 그 아래로는 흰 리본 끈을 이었습니다. 카라·나비넥타이 카테고리의 대표 이미지입니다."},
+  stage:{en:"Representative",ko:"대표 시안"}},
+ {img:"assets/jagae-gat.webp",code:"1.2.1.1 · Jagae — Gat",cat:"hats",short:{en:"Gat",ko:"갓"},
+  title:{en:"A Jagae Gat — Peony, Crane, and Waves",ko:"자개 갓 — 모란과 학, 파도"},
+  desc:{en:"Mother-of-pearl laid over a traditional black gat. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
+        ko:"전통 검정 갓 위에 자개를 얹은 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."},
+  stage:{en:"AI concept",ko:"AI 시안"}},
+ {img:"assets/jagae-fedora.webp",code:"1.2.1.1 · Jagae — Fedora",cat:"hats",short:{en:"Fedora",ko:"페도라"},
+  title:{en:"A Jagae Fedora — Crane over Waves",ko:"자개 페도라 — 파도 위의 학"},
+  desc:{en:"The same jagae language on a black wool-felt fedora. A crane and clouds rise over waves on the crown, a geometric band circles the base, and a peony branch runs along the brim.",
+        ko:"검정 울 펠트 페도라에 같은 자개 언어를 옮긴 시안. 몸통에는 파도 위로 학과 구름이 오르고, 기하 문양 띠가 밑을 두르며, 챙을 따라 모란 가지가 이어집니다."},
+  stage:{en:"AI concept",ko:"AI 시안"}},
+ {img:"assets/m65.webp",code:"1.2.2 · M65 Hood",cat:"hats",short:{en:"M65 hood",ko:"M65 후드"},
+  title:{en:"The M65 Front, Folded Open",ko:"열어젖힌 M65 앞섬"},
+  desc:{en:"A detachable hood with its front panel folded open. Coyote fur stays only on the ruff behind the neck; the front panel is light beige nylon.",
+        ko:"분리형 후드의 앞섬을 열어젖힌 구조. 코요테 퍼는 목 뒤 후드 러프에만 남기고, 앞패널은 베이지 나일론으로 가볍게."},
+  stage:{en:"Revise",ko:"수정 과정"}},
+ {img:"assets/mask.webp",code:"1.3 · Mask",cat:"etc",short:{en:"Leather mask",ko:"가죽 마스크"},
+  title:{en:"A Leather Mask Resting on the Nose",ko:"콧등에 걸치는 가죽 마스크"},
+  desc:{en:"Hard leather for the mask, a softer material around the neck. Still searching for a form that rests on the bridge of the nose without bending.",
+        ko:"마스크 부분은 하드한 가죽, 목부분은 부드러운 재질로 나눴습니다. 굴곡 없이 콧등에만 걸치는 형태를 찾는 중입니다."},
+  stage:{en:"Idea",ko:"탐색 중"}}
+];
+var FILTERS=[["all","All","전체"],["shoes","Shoes","구두"],["hats","Hats · Hood","모자 · 후드"],["etc","Exploring · Context","탐색 · 맥락"]];
+/* The five jagae boot films: the combined film first, then the four
+   colours. Symbol watermark + ctxshin.com are burned in at the top
+   left, clear of the AI CONCEPT mark. Shown on the home page, inside
+   the 1.1.1.1 Jagae category, and in the detail view of each boot
+   design (a work's `films` list names its films by id — the first
+   jagae shoe carries the black film and the combined film). */
+var FILMS=[
+ {id:"combined",src:"assets/film-jagae-combined.mp4",poster:"assets/film-jagae-combined-poster.jpg",code:"1.1.1.1 · EP.01",featured:true,
+  dur:{en:"20 sec",ko:"20초"},title:{en:"Jagae EP.01 — The Combined Film",ko:"자개 EP.01 — 합본 영상"}},
+ {id:"black",src:"assets/film-jagae-black.mp4",poster:"assets/film-jagae-black-poster.jpg",code:"1.1.1.1 · Black",
+  dur:{en:"8 sec",ko:"8초"},title:{en:"The Black Jagae Boot",ko:"검정 자개 부츠"}},
+ {id:"cherry",src:"assets/film-jagae-cherry.mp4",poster:"assets/film-jagae-cherry-poster.jpg",code:"1.1.1.1 · Cherry",
+  dur:{en:"8 sec",ko:"8초"},title:{en:"The Cherry Jagae Boot",ko:"체리색 자개 부츠"}},
+ {id:"white",src:"assets/film-jagae-white.mp4",poster:"assets/film-jagae-white-poster.jpg",code:"1.1.1.1 · White",
+  dur:{en:"8 sec",ko:"8초"},title:{en:"The White Jagae Boot",ko:"흰색 자개 부츠"}},
+ {id:"yellow",src:"assets/film-jagae-yellow.mp4",poster:"assets/film-jagae-yellow-poster.jpg",code:"1.1.1.1 · Yellow",
+  dur:{en:"8 sec",ko:"8초"},title:{en:"The Yellow Jagae Boot",ko:"노랑 자개 부츠"}}
+];
+function pauseAllFilms(except){
+  document.querySelectorAll('.film-ph video').forEach(function(v){
+    if(v!==except&&!v.paused)v.pause();
+  });
+}
+function workFilms(w){
+  if(!w||!w.films)return [];
+  return w.films.map(function(id){
+    return FILMS.filter(function(f){return f.id===id;})[0];
+  }).filter(Boolean);
+}
+function playBadge(w){
+  return workFilms(w).length
+    ? '<span class="work-play" aria-hidden="true"><span class="tri"></span></span>'
+    : '';
+}
+function renderFilms(el,list){
+  if(!el)return;
+  el.querySelectorAll('video').forEach(function(v){v.pause();});
+  el.innerHTML=(list||FILMS).map(function(f){
+    return '<article class="film-card'+(f.featured?' featured':'')+'"><div class="ph film-ph">'+
+      '<video src="'+f.src+'" poster="'+f.poster+'" preload="none" playsinline aria-label="'+f.title[LANG]+'"></video>'+
+      '<button type="button" class="film-play" aria-label="'+T[LANG].filmPlay+f.title[LANG]+'"><span class="disc" aria-hidden="true"><span class="tri"></span></span></button></div>'+
+      '<div class="film-meta"><span class="work-code">'+f.code+'</span><span class="film-dur">'+f.dur[LANG]+'</span></div>'+
+      '<h3>'+f.title[LANG]+'</h3></article>';
+  }).join('');
+  el.querySelectorAll('.film-card').forEach(function(card){
+    var video=card.querySelector('video');
+    card.querySelector('.film-play').addEventListener('click',function(){
+      pauseAllFilms(video);
+      video.muted=false;
+      video.volume=1;
+      video.controls=true;
+      card.classList.add('started');
+      var p=video.play();
+      if(p&&p.catch)p.catch(function(){});
+    });
+    video.addEventListener('ended',function(){
+      card.classList.remove('started');
+      video.controls=false;
+      video.load();
+    });
+  });
+  markPhotos();
+}
+var STAGES=[
+ ["IDEA","아이디어","The first image","첫 이미지"],
+ ["REVISE","수정","Revisions","수정 과정"],
+ ["MATERIAL","재료","Materials, including failures","재료 선택과 실패"],
+ ["SAMPLE","샘플","Making the real sample","실물 샘플 제작"],
+ ["WEAR TEST","착용 테스트","Wear, flex, durability","착용 · 굴곡 · 내구성"],
+ ["DEMAND","수요 확인","Price response & pre-orders","가격 반응과 사전 신청"],
+ ["WADIZ","와디즈","Crowdfunding prep & launch","펀딩 준비와 오픈"],
+ ["PRODUCT","상품화","Production, delivery, next version","생산, 배송, 다음 버전"]];
+var CHANNELS=[
+ ["Instagram","인스타그램","The main stage. Before-and-after images, reels, story polls.","메인 무대. 전후 이미지와 릴스, 스토리 투표."],
+ ["YouTube","유튜브","15–40 second process films. Revisions and wear tests.","15~40초 과정 영상. 수정 전후와 착용 테스트."],
+ ["TikTok","틱톡","Vertical films, sorted into playlists by category.","세로 영상 재생목록으로 카테고리 분리."],
+ ["X","X","A one-line making diary, every day. Failures and short questions.","하루 한 줄 제작 일지. 실패와 짧은 질문."],
+ ["Naver Blog","네이버 블로그","Archive and search. The full process, materials, and costs.","아카이브와 검색. 전체 과정과 재료·비용 기록."],
+ ["Threads","스레드","Text-first notes. One topic tag per post.","글 중심 기록. 게시물마다 주제 태그 하나."]];
+
+var currentPage='home';
+var currentSub=null;
+var heroIndex=0;
+var heroTimer=null;
+var heroPaused=false;
+var heroReduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+function renderHero(){
+  document.querySelectorAll('.hero-slide').forEach(function(img,i){
+    var active=i===heroIndex;
+    img.classList.toggle('active',active);
+    if(active)img.removeAttribute('aria-hidden');
+    else img.setAttribute('aria-hidden','true');
+  });
+  var cap=document.getElementById('heroCap');
+  cap.innerHTML=T[LANG][heroIndex===0?'heroCap':'heroCap2'];
+  cap.classList.remove('in');
+  void cap.offsetWidth;
+  cap.classList.add('in');
+  document.getElementById('heroSwitch').setAttribute('aria-label',T[LANG].heroSwitchLabel);
+  document.querySelectorAll('.hero-dot').forEach(function(dot,i){
+    var active=i===heroIndex;
+    dot.classList.toggle('active',active);
+    dot.setAttribute('aria-label',T[LANG][i===0?'heroSlide1':'heroSlide2']);
+    if(active)dot.setAttribute('aria-current','true');
+    else dot.removeAttribute('aria-current');
+  });
+}
+function stopHeroTimer(){
+  if(heroTimer){clearTimeout(heroTimer);heroTimer=null;}
+}
+function startHeroTimer(){
+  stopHeroTimer();
+  if(heroPaused||heroReduced.matches||document.hidden||currentPage!=='home')return;
+  heroTimer=setTimeout(function(){
+    heroIndex=(heroIndex+1)%2;
+    renderHero();
+    startHeroTimer();
+  },6000);
+}
+function showHero(i){
+  heroIndex=i;
+  renderHero();
+  startHeroTimer();
+}
+document.querySelectorAll('.hero-dot').forEach(function(dot){
+  dot.addEventListener('click',function(){
+    showHero(Number(dot.getAttribute('data-hero-slide')));
+  });
+});
+var heroRight=document.getElementById('heroRight');
+heroRight.addEventListener('mouseenter',function(){heroPaused=true;stopHeroTimer();});
+heroRight.addEventListener('mouseleave',function(){heroPaused=false;startHeroTimer();});
+heroRight.addEventListener('focusin',function(){heroPaused=true;stopHeroTimer();});
+heroRight.addEventListener('focusout',function(e){
+  if(!heroRight.contains(e.relatedTarget)){heroPaused=false;startHeroTimer();}
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)stopHeroTimer();
+  else startHeroTimer();
+});
+if(heroReduced.addEventListener)heroReduced.addEventListener('change',startHeroTimer);
+
+var openCats={0:true};
+var activeFilter='all';
+var revealed=false;
+
+function renderCats(){
+  var el=document.getElementById('cats');el.innerHTML='';
+  CATS.forEach(function(c,i){
+    var d=document.createElement('div');d.className='cat'+(openCats[i]?' open':'');
+    var tree=c.tree.map(function(t){
+      var inner='<span class="no">'+t[0]+'</span><span class="label">'+(LANG==='ko'?t[2]:t[1])+'</span>';
+      var row=SUBCATS[t[0]]
+        ? '<li class="'+(t[3]||'')+'"><a class="tree-link" href="#cat-'+t[0]+'" data-cat-link="'+t[0]+'">'+inner+'<span class="tree-arrow" aria-hidden="true">→</span></a></li>'
+        : '<li class="'+(t[3]||'')+'">'+inner+'</li>';
+      /* Every category row shows the photos filed directly under it —
+         shoes, hats, hood, and mask alike, not just the hats — so the
+         unfolded map previews all the work. Tapping a photo enlarges it;
+         tapping the row opens that category's page with the full gallery
+         (its own designs plus every descendant category's). */
+      var direct=WORKS.filter(function(w){return w.code.split(' ')[0]===t[0];});
+      if(direct.length){
+        row+='<li class="cat-photos count-'+direct.length+'">'+direct.map(function(w){
+          var cap=w.short?w.short[LANG]:w.title[LANG];
+          return '<button type="button" class="cat-photo" data-img="'+w.img+'" aria-label="'+w.title[LANG]+'"><span class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</span><span class="cap">'+t[0]+' · '+cap+'</span></button>';
+        }).join('')+'</li>';
+      }
+      return row;
+    }).join('');
+    if(c.link){
+      /* Leaf top-level category (2 Concept Proposals): the row itself
+         opens its own page instead of unfolding a tree. */
+      d.innerHTML='<a class="cat-btn" href="#cat-'+c.link+'" data-cat-link="'+c.link+'"><span class="cat-no">'+c.no+'</span><span><span class="cat-name">'+c.name[LANG]+'</span>'+(c.note?'<span class="cat-note">'+c.note[LANG]+'</span>':'')+'</span><span class="cat-arrow" aria-hidden="true">→</span></a>';
+    }else if(c.hidden){
+      d.innerHTML='<div class="cat-btn static"><span class="cat-no">'+c.no+'</span><span class="cat-name">'+c.name[LANG]+'</span></div>';
+    }else{
+      d.innerHTML='<button class="cat-btn" aria-expanded="'+!!openCats[i]+'"><span class="cat-no">'+c.no+'</span><span class="cat-name">'+c.name[LANG]+'</span><span class="cat-plus">+</span></button>'+
+        '<div class="cat-body"><p class="cat-desc">'+c.desc[LANG]+'</p>'+
+        (SUBCATS[c.no]?'<a class="cat-viewall" href="#cat-'+c.no+'" data-cat-link="'+c.no+'">'+c.no+' · '+T[LANG].viewCatAll+'<span aria-hidden="true">→</span></a>':'')+
+        '<ul class="tree">'+tree+'</ul></div>';
+      d.querySelector('.cat-btn').addEventListener('click',function(){
+        openCats[i]=!openCats[i];
+        d.classList.toggle('open',openCats[i]);
+        this.setAttribute('aria-expanded',openCats[i]);
+      });
+    }
+    d.querySelectorAll('.cat-photo').forEach(function(b){
+      b.addEventListener('click',function(){
+        var w=WORKS.filter(function(x){return x.img===b.getAttribute('data-img');})[0];
+        if(w)openLb(w);
+      });
+    });
+    el.appendChild(d);
+  });
+}
+function renderFilters(){
+  var el=document.getElementById('filters');el.innerHTML='';
+  FILTERS.forEach(function(f){
+    var b=document.createElement('button');
+    b.className='chip'+(activeFilter===f[0]?' on':'');
+    b.textContent=(LANG==='ko'?f[2]:f[1]);
+    b.addEventListener('click',function(){activeFilter=f[0];renderFilters();applyFilter();});
+    el.appendChild(b);
+  });
+}
+function applyFilter(){
+  document.querySelectorAll('#worksGrid .work').forEach(function(w){
+    w.classList.toggle('hide',activeFilter!=='all'&&w.dataset.cat!==activeFilter);
+  });
+}
+function renderWorks(){
+  var el=document.getElementById('worksGrid');el.innerHTML='';
+  WORKS.forEach(function(w){
+    var a=document.createElement('article');
+    a.className='work reveal'+(revealed?' in':'');a.dataset.cat=w.cat;
+    a.innerHTML='<div class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</div>'+
+      '<div class="work-meta"><span class="work-code">'+w.code+'</span></div><h3>'+w.title[LANG]+'</h3><p>'+w.desc[LANG]+'</p><span class="stage">'+w.stage[LANG]+'</span>';
+    a.addEventListener('click',function(){openLb(w)});
+    el.appendChild(a);
+  });
+  applyFilter();
+}
+function renderStages(){
+  document.getElementById('stages').innerHTML=STAGES.map(function(s,i){
+    return '<div class="stage-cell"><div class="n">0'+(i+1)+'</div><h4>'+(LANG==='ko'?s[1]:s[0])+'</h4><p>'+(LANG==='ko'?s[3]:s[2])+'</p></div>';
+  }).join('');
+}
+function renderChannels(){
+  document.getElementById('channelGrid').innerHTML=CHANNELS.map(function(c){
+    return '<div class="channel"><h4>'+(LANG==='ko'?c[1]:c[0])+'</h4><p>'+(LANG==='ko'?c[3]:c[2])+'</p><div class="soon">'+T[LANG].soon+'</div></div>';
+  }).join('');
+}
+function setLang(l){
+  LANG=l;
+  document.documentElement.lang=l;
+  updateTitle();
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute('content',T[l].meta);
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    var k=el.getAttribute('data-t');
+    if(T[l][k])el.innerHTML=T[l][k];
+  });
+  document.querySelectorAll('[data-alt]').forEach(function(el){
+    var k=el.getAttribute('data-alt');
+    if(T[l][k])el.alt=T[l][k];
+  });
+  document.getElementById('langCur').textContent=(l==='ko'?'KO':'EN');
+  document.getElementById('langBtn').setAttribute('aria-label',T[l].langLabel);
+  document.getElementById('langMenu').setAttribute('aria-label',T[l].langLabel);
+  document.querySelectorAll('.lang-opt').forEach(function(o){
+    o.setAttribute('aria-checked',o.getAttribute('data-lang')===l?'true':'false');
+  });
+  var lb=document.getElementById('lb');
+  lb.setAttribute('aria-label',T[l].lbLabel);
+  document.getElementById('lbClose').setAttribute('aria-label',T[l].lbClose);
+  renderCats();renderFilters();renderWorks();renderStages();renderChannels();renderHero();
+  renderFilms(document.getElementById('homeFilms'));
+  if(currentSub)renderSub(currentSub);
+  markPhotos();
+}
+/* Every design photo carries the AI CONCEPT tag + symbol watermark.
+   Film cards are excluded: the films carry both marks burned in.
+   Applies to any .ph photo container and any [data-ai-mark] element
+   (data-ai-mark="lg" for the larger hero / lightbox size), including
+   photos added later — new containers are picked up automatically. */
+function markPhotos(){
+  document.querySelectorAll('.ph:not(.film-ph),[data-ai-mark]').forEach(function(box){
+    if(box.querySelector(':scope > .ai-mark'))return;
+    var mark=document.createElement('span');
+    mark.className='ai-mark'+(box.getAttribute('data-ai-mark')==='lg'?' lg':'');
+    mark.setAttribute('aria-hidden','true');
+    mark.innerHTML='<img class="ai-sym" src="assets/symbol.png" alt=""><span class="ai-tag">AI Concept</span>';
+    box.appendChild(mark);
+  });
+}
+var markQueued=false;
+new MutationObserver(function(){
+  if(markQueued)return;
+  markQueued=true;
+  requestAnimationFrame(function(){markQueued=false;markPhotos();});
+}).observe(document.body,{childList:true,subtree:true});
+/* Top menus open separate pages: only the chosen page is shown,
+   the nav, language menu, and footer stay common to all pages.
+   The hash is the page address (#home, #categories, ...), so the
+   back button and a copied link land on the same page. */
+var PAGES=['home','films','categories','designs','proposals','process','about','contact'];
+var LEGACY_HASH={top:'home',map:'categories',works:'designs',channels:'contact'};
+var PAGE_TITLE_KEY={films:'navFilms',categories:'navCategories',designs:'navDesigns',proposals:'navProposals',process:'navProcess',about:'navAbout',contact:'navContact'};
+var currentRoute='home';
+function updateTitle(){
+  if(currentSub&&SUBCATS[currentSub]){
+    document.title=currentSub+' '+SUBCATS[currentSub].name[LANG]+' — context.shin';
+  }else if(currentRoute==='films'){
+    document.title=T[LANG].navFilms+' — context.shin';
+  }else{
+    document.title=(currentPage==='home')?T[LANG].title:(T[LANG][PAGE_TITLE_KEY[currentPage]]+' — context.shin');
+  }
+}
+/* One page per numbered category: number, name, a short description,
+   the designs filed under it (their photos carry the AI CONCEPT mark
+   and symbol watermark automatically), its sub-categories, and a way
+   back to the category map. Categories without images yet show a
+   "coming soon" mark instead. */
+function subChildren(num){
+  return Object.keys(SUBCATS).filter(function(k){
+    return k.indexOf(num+'.')===0&&k.split('.').length===num.split('.').length+1;
+  });
+}
+function subWorks(num){
+  return WORKS.filter(function(w){
+    var code=w.code.split(' ')[0];
+    return code===num||code.indexOf(num+'.')===0;
+  });
+}
+function renderSub(num){
+  var c=SUBCATS[num];
+  if(!c)return;
+  var parts=num.split('.');
+  var crumb='<a href="#categories" data-page-link="categories">'+T[LANG].navCategories+'</a>';
+  for(var i=1;i<parts.length;i++){
+    var parent=parts.slice(0,i).join('.');
+    if(SUBCATS[parent])crumb+='<span class="sep" aria-hidden="true">/</span><a href="#cat-'+parent+'" data-cat-link="'+parent+'">'+parent+' '+SUBCATS[parent].name[LANG]+'</a>';
+  }
+  crumb+='<span class="sep" aria-hidden="true">/</span><span class="here">'+num+' '+c.name[LANG]+'</span>';
+  var works=subWorks(num);
+  var kids=subChildren(num);
+  var html='<a class="sub-back" href="#categories" data-page-link="categories"><span aria-hidden="true">←</span>'+T[LANG].backCats+'</a>'+
+    '<div class="sub-crumb" role="navigation" aria-label="Breadcrumb">'+crumb+'</div>'+
+    '<div class="sub-head"><div class="sub-no">'+num+'</div><h2 class="sub-title">'+c.name[LANG]+'</h2>'+
+    '<p class="sub-desc">'+c.desc[LANG]+'</p>'+
+    (works.length?'':'<span class="stage">'+T[LANG].subSoon+'</span>')+'</div>';
+  if(num==='1.1.1.1'){
+    /* The same five films as the home FILMS section, inside the
+       category they belong to. */
+    html+='<div class="sub-sec"><div class="sub-sec-title">'+T[LANG].filmsH+' · '+FILMS.length+'</div>'+
+      '<div class="films-row" id="subFilms"></div>'+
+      '<p class="films-hint">'+T[LANG].filmsHint+'</p></div>';
+  }
+  if(works.length){
+    html+='<div class="sub-sec"><div class="sub-sec-title">'+T[LANG].subWorks+' · '+works.length+'</div>'+
+      '<div class="works sub-works'+(works.length===1?' single':'')+'">'+works.map(function(w){
+        return '<article class="work" data-img="'+w.img+'"><div class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</div>'+
+          '<div class="work-meta"><span class="work-code">'+w.code+'</span></div><h3>'+w.title[LANG]+'</h3><p>'+w.desc[LANG]+'</p><span class="stage">'+w.stage[LANG]+'</span></article>';
+      }).join('')+'</div></div>';
+  }else if(!kids.length){
+    html+='<p class="sub-preparing">'+T[LANG].subPreparing+'</p>';
+  }
+  if(kids.length){
+    html+='<div class="sub-sec"><div class="sub-sec-title">'+T[LANG].subChildren+'</div><div class="sub-children">'+
+      kids.map(function(k){
+        return '<a class="sub-child" href="#cat-'+k+'" data-cat-link="'+k+'"><span class="no">'+k+'</span><span class="name">'+SUBCATS[k].name[LANG]+'</span><span class="arrow" aria-hidden="true">→</span></a>';
+      }).join('')+'</div></div>';
+  }
+  var el=document.getElementById('subContent');
+  el.innerHTML=html;
+  renderFilms(document.getElementById('subFilms'));
+  el.querySelectorAll('.work').forEach(function(a){
+    a.addEventListener('click',function(){
+      var w=WORKS.filter(function(x){return x.img===a.getAttribute('data-img');})[0];
+      if(w)openLb(w);
+    });
+  });
+  markPhotos();
+}
+function showPage(id){
+  var sub=null;
+  if(id&&id.indexOf('cat-')===0){
+    var num=id.slice(4);
+    if(num==='1.1.2')num='2'; /* Concept Proposals moved to top level */
+    if(SUBCATS[num])sub=num;
+  }
+  if(!sub&&PAGES.indexOf(id)<0)id='home';
+  /* Films lives on the home page below the hero: the menu opens home
+     and scrolls to the FILMS section instead of a separate page. */
+  var wantFilms=(!sub&&id==='films');
+  currentSub=sub;
+  currentRoute=sub?('cat-'+sub):id;
+  currentPage=sub?'sub':(wantFilms?'home':id);
+  pauseAllFilms();
+  if(typeof lb!=='undefined'&&lb&&lb.classList.contains('on'))closeLb();
+  document.querySelectorAll('[data-page]').forEach(function(pg){
+    pg.classList.toggle('active',pg.getAttribute('data-page')===currentPage);
+  });
+  var navId=sub?(sub==='2'?'proposals':'categories'):id;
+  document.querySelectorAll('[data-page-link]').forEach(function(a){
+    var on=a.getAttribute('data-page-link')===navId;
+    a.classList.toggle('active',on);
+    if(on&&a.closest('.nav-links'))a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  if(sub)renderSub(sub);
+  updateTitle();
+  if(wantFilms){
+    requestAnimationFrame(function(){
+      document.getElementById('films').scrollIntoView({behavior:heroReduced.matches?'auto':'smooth',block:'start'});
+    });
+  }else{
+    try{window.scrollTo({top:0,left:0,behavior:'instant'});}
+    catch(e){window.scrollTo(0,0);}
+  }
+  if(currentPage==='home')startHeroTimer();else stopHeroTimer();
+}
+function routeFromHash(){
+  var raw=(location.hash||'').replace('#','').toLowerCase();
+  var id=LEGACY_HASH[raw]||raw;
+  if(LEGACY_HASH[raw]&&window.history&&history.replaceState){
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+  }
+  showPage(id);
+}
+window.addEventListener('hashchange',routeFromHash);
+window.addEventListener('popstate',routeFromHash);
+/* Switch pages directly on click instead of relying on the browser's
+   default anchor jump + hashchange: inside the app's sandboxed frame
+   that default navigation can be blocked, which left the menu looking
+   dead. The hash is still updated (when allowed) so back/forward and
+   copied links keep landing on the same page. Delegated, so links
+   rendered later (category tree rows, subcategory pages) work too. */
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('[data-page-link],[data-cat-link]'):null;
+  if(!a)return;
+  e.preventDefault();
+  var id=a.hasAttribute('data-cat-link')?('cat-'+a.getAttribute('data-cat-link')):a.getAttribute('data-page-link');
+  showPage(id);
+  try{
+    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  }catch(err){/* hash update blocked in frame; page already switched */}
+});
+var langBox=document.getElementById('langBox');
+var langBtn=document.getElementById('langBtn');
+function closeLang(){langBox.classList.remove('open');langBtn.setAttribute('aria-expanded','false');}
+langBtn.addEventListener('click',function(e){
+  e.stopPropagation();
+  var open=langBox.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded',open?'true':'false');
+});
+document.querySelectorAll('.lang-opt').forEach(function(o){
+  o.addEventListener('click',function(){
+    revealed=true;
+    setLang(o.getAttribute('data-lang'));
+    closeLang();
+    langBtn.focus();
+  });
+});
+document.addEventListener('click',function(e){
+  if(!langBox.contains(e.target))closeLang();
+});
+var lb=document.getElementById('lb');
+/* Detail view: the large image, plus the work's related film(s) when
+   it has any — beside the image on desktop, below it on phones.
+   Films start only when their play disc is tapped (with sound). */
+function openLb(w){
+  pauseAllFilms();
+  document.getElementById('lbImg').src=w.img;
+  document.getElementById('lbImg').alt=w.title[LANG];
+  document.getElementById('lbTitle').textContent=w.title[LANG];
+  document.getElementById('lbDesc').textContent=w.code+' — '+w.desc[LANG];
+  var films=workFilms(w);
+  lb.classList.toggle('has-films',films.length>0);
+  document.getElementById('lbFilmsTitle').textContent=T[LANG].filmsH+(films.length>1?' · '+films.length:'');
+  var row=document.getElementById('lbFilms');
+  row.className='films-row count-'+films.length;
+  renderFilms(row,films);
+  lb.scrollTop=0;
+  lb.classList.add('on');document.body.style.overflow='hidden';
+  document.getElementById('lbClose').focus();
+}
+function closeLb(){
+  lb.querySelectorAll('video').forEach(function(v){v.pause();});
+  lb.classList.remove('on');document.body.style.overflow='';
+}
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeLb();closeLang();}
+});
+setLang('en');
+routeFromHash();
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
