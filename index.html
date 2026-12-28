@@ -281,6 +281,15 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + max(env(safe-
    the play disc starts them with sound, as in the FILMS section. */
 .lb-films{display:none}
 .lb.has-films .lb-films{display:block}
+/* Story note under the image and films — only the first jagae shoe
+   carries one for now. */
+.lb-story{display:none;grid-column:1/-1;justify-self:center;width:100%;max-width:640px;text-align:left;border-top:1px solid var(--line);padding-top:30px;margin-top:6px}
+.lb.has-story .lb-story{display:block}
+.lb-story-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.lb-story h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.4vw,32px);line-height:1.35;margin-bottom:20px}
+.lb-story p{color:var(--dim);font-size:15.5px;line-height:1.85;margin-bottom:16px}
+.lb-story p:last-child{margin-bottom:0}
+html[lang="ko"] .lb-story p{line-height:1.95}
 .lb-films-title{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
 html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 .lb .films-row{display:grid;overflow:visible;margin:0;padding:0;gap:18px;justify-content:center}
@@ -501,6 +510,7 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
         <div class="lb-films-title" id="lbFilmsTitle">Films</div>
         <div class="films-row" id="lbFilms"></div>
       </div>
+      <div class="lb-story" id="lbStory"></div>
     </div>
   </figure>
 </div>
@@ -663,7 +673,20 @@ var WORKS=[
   title:{en:"The First Jagae Shoe — Peony and Crane",ko:"첫 번째 자개 구두 — 모란과 학"},
   desc:{en:"The first concept, where everything began. A mother-of-pearl peony on the toe of a black boot; a crane with clouds and waves at the heel.",
         ko:"모든 작업의 시작이 된 첫 시안. 검정 부츠 앞코에 자개 모란을, 뒤꿈치에 학과 구름·파도를 얹었습니다."},
-  stage:{en:"Origin",ko:"시작점"}},
+  stage:{en:"Origin",ko:"시작점"},
+  story:{title:{en:"From Imagination to Reality",ko:"상상이 현실이 되기까지"},
+   body:{en:["I used AI to create an image that had existed only in my imagination. The result was far more beautiful than I expected, so I decided to try making it into a real product.",
+             "Reality, however, was not so forgiving. If made exactly as pictured, the mother-of-pearl would crack and break away the moment the shoes were worn. Yet I could not simply make them and keep them on display.",
+             "I searched for similar materials and tried painting, but none of it was easy. Perhaps, for now, it is a beautiful image that exists only in the imagination, like a unicorn.",
+             "Does that mean I have failed?",
+             "No. There must be a method I have not discovered yet. Even if it takes time, I will keep searching for new materials and methods, experimenting and taking on the challenge.",
+             "All of this is simply part of the experience and process of turning imagination into reality."],
+         ko:["AI로 상상만 하던 이미지를 만들어 보았다. 결과는 예상보다 훨씬 아름다웠다. 그래서 직접 제품으로 만들어 보기로 했다.",
+             "하지만 현실은 녹록지 않았다. 이미지 그대로 제작한다면 신고 다니는 순간 자개는 깨지고 부서져 나갈 것이다. 그렇다고 만들어 놓고 모셔두기만 할 수는 없지 않은가.",
+             "비슷한 소재를 찾아보고 페인팅도 시도해 보았다. 하지만 어느 하나 만만한 게 없었다. 어쩌면 지금은 유니콘처럼 상상 속에만 존재하는 아름다운 이미지일지도 모른다.",
+             "그렇다면 나는 실패한 걸까?",
+             "아니다. 아직 내가 발견하지 못한 방법이 분명 있을 것이다. 조금 느리더라도 새로운 소재와 방법을 찾아 끊임없이 실험하고 도전할 것이다.",
+             "이 모든 것은 상상을 현실로 만들어가는 하나의 경험이자 과정일 뿐이다."]}}},
  {img:"assets/jagae-cherry.webp",code:"1.1.1.1 · Jagae — Cherry",cat:"shoes",light:true,films:["cherry"],short:{en:"Cherry boot",ko:"체리색 부츠"},
   title:{en:"The Cherry Jagae Boot — Peony and Crane",ko:"체리색 자개 부츠 — 모란과 학"},
   desc:{en:"The first jagae shoe in cherry red, with the mother-of-pearl reduced. A peony branch spreads over the toe, while a crane crosses clouds and waves at the heel.",
@@ -1174,6 +1197,17 @@ function openLb(w){
   var row=document.getElementById('lbFilms');
   row.className='films-row count-'+films.length;
   renderFilms(row,films);
+  var storyBox=document.getElementById('lbStory');
+  lb.classList.toggle('has-story',!!w.story);
+  if(w.story){
+    storyBox.innerHTML='<div class="lb-story-label">Story</div><h3></h3>';
+    storyBox.querySelector('h3').textContent=w.story.title[LANG];
+    w.story.body[LANG].forEach(function(par){
+      var el=document.createElement('p');el.textContent=par;storyBox.appendChild(el);
+    });
+  }else{
+    storyBox.innerHTML='';
+  }
   lb.scrollTop=0;
   lb.classList.add('on');document.body.style.overflow='hidden';
   document.getElementById('lbClose').focus();
