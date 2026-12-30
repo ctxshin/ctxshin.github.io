@@ -35,7 +35,7 @@
   --serif:"Cormorant Garamond","Noto Serif KR",serif;
   --sans:"Noto Sans KR",-apple-system,sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -202,15 +202,15 @@ html[lang="ko"] .sub-sec-title{letter-spacing:.12em;font-size:12.5px}
 html[lang="ko"] .cat-viewall{letter-spacing:.08em;font-size:13px}
 .cat-viewall:hover{color:var(--ink)}
 .cat-viewall:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
-.cat-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:16px 0 10px 68px;list-style:none}
-.cat-photos.count-3,.cat-photos.count-5{grid-template-columns:repeat(3,1fr);max-width:720px}
-.cat-photo{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.cat-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:16px 0 10px 68px;list-style:none}
+.cat-photos.count-3,.cat-photos.count-5{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+.cat-photo{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;min-width:0}
 .cat-photo .ph{display:block;overflow:hidden;background:#eaeaea}
 .cat-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
 .cat-photo:hover img{transform:scale(1.035)}
 .cat-photo .cap{display:block;margin-top:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pearl)}
 html[lang="ko"] .cat-photo .cap{letter-spacing:.1em;font-size:12px}
-@media(max-width:640px){.cat-body{padding-left:4px}.cat-photos{margin-left:0}.cat-photos.count-3,.cat-photos.count-5{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cat-body{padding-left:4px}.cat-photos{margin-left:0}.cat-photos.count-3,.cat-photos.count-5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
 .chip{background:none;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:9px 20px;min-height:40px;font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;transition:.2s}
 html[lang="ko"] .chip{letter-spacing:.02em}
@@ -223,11 +223,54 @@ html[lang="ko"] .chip{letter-spacing:.02em}
 .work:hover img{transform:scale(1.035)}
 .work-meta{display:flex;align-items:baseline;gap:14px;margin-top:20px}
 .work-code{font-size:11px;letter-spacing:.26em;color:var(--accent);text-transform:uppercase;white-space:nowrap}
-.work h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.3;margin-top:6px}
+.work h3,.work h4{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.3;margin-top:6px}
 .work p{color:var(--dim);font-size:14.5px;margin-top:8px;max-width:480px}
 .stage{display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--pearl);border:1px solid rgba(217,200,189,.35);border-radius:999px;padding:5px 14px}
 html[lang="ko"] .stage{letter-spacing:.12em;font-size:11.5px}
 .work.hide{display:none}
+/* Designs, All view: shoes and hats sit under their own headings so
+   the two kinds never read as one mixed list. A single-category
+   filter hides the headings again (see .solo in applyFilter), so
+   Shoes-only and Hats-only look exactly as they did before. */
+.works-group+.works-group{margin-top:76px}
+.works-group.hide{display:none}
+.works-group-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:44px}
+.works-group-no{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent)}
+.works-group-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.4vw,36px);letter-spacing:.04em;line-height:1.2}
+html[lang="ko"] .works-group-head h3{letter-spacing:.02em}
+.works-group-count{margin-left:auto;color:var(--faint);font-size:12px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+html[lang="ko"] .works-group-count{letter-spacing:.08em;font-size:13px}
+#worksGrid.solo .works-group{margin-top:0}
+#worksGrid.solo .works-group-head{display:none}
+@media(max-width:760px){.works-group+.works-group{margin-top:60px}.works-group-head{margin-bottom:36px}}
+/* Representative image + its other colours: the main photo keeps its
+   full card size; below it, a quiet strip shows small thumbnails of
+   every colour, the representative (black) first. Tapping a thumbnail
+   swaps the representative image to that colour in place — the other
+   colours never take a card of their own. */
+.color-strip{display:flex;align-items:stretch;gap:10px;margin-top:14px}
+.color-label{display:flex;flex-direction:column;justify-content:center;margin-right:auto;text-align:left;min-width:0}
+.color-label .cl-top{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+html[lang="ko"] .color-label .cl-top{letter-spacing:.12em;font-size:11.5px}
+.color-label .cl-cur{font-size:13.5px;color:var(--pearl);margin-top:3px;line-height:1.4}
+.color-thumb{flex:none;width:58px;aspect-ratio:4/5;padding:0;border:1px solid var(--line);background:#eaeaea;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.color-thumb img{width:100%;height:100%;object-fit:cover}
+.color-strip.contain .color-thumb img{object-fit:contain}
+.color-thumb:hover{border-color:var(--pearl)}
+.color-thumb.on{border-color:var(--pearl);outline:1px solid var(--pearl);outline-offset:2px}
+.color-thumb:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+/* Compact strip inside the category-tree photo preview */
+.color-strip.compact{gap:8px;margin-top:10px}
+.color-strip.compact .color-label{display:none}
+.color-strip.compact .color-thumb{width:auto;flex:1 1 0;min-width:0;max-width:42px}
+.cat-photo-main{display:block;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.cat-photo-main:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
+@media(max-width:640px){
+  .color-strip{gap:8px}
+  .color-thumb{width:50px}
+  .color-strip.compact{gap:6px}
+  .color-strip.compact .color-thumb{max-width:42px}
+}
 @media(max-width:760px){.works{grid-template-columns:1fr;gap:48px}section{padding:76px 0}}
 .stages{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
 .stage-cell{padding:30px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -257,19 +300,23 @@ html[lang="ko"] .stage-cell h4{letter-spacing:.03em}
 .channel h4{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.04em}
 .channel p{color:var(--dim);font-size:13.5px;margin-top:8px;flex:1}
 .channel .soon{margin-top:18px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
-.channel .channel-link{margin-top:18px;font-size:12px;letter-spacing:.14em;color:var(--pearl);border-bottom:1px solid var(--line);align-self:flex-start;padding-bottom:2px}
-.channel .channel-link:hover{color:var(--ink);border-color:var(--pearl)}
 html[lang="ko"] .channel .soon{letter-spacing:.1em}
+.channel .handle{margin-top:18px;font-size:13px;letter-spacing:.08em;color:var(--pearl);transition:color .2s}
+a.channel{transition:background .25s}
+a.channel:hover{background:var(--bg2)}
+a.channel:hover h4,a.channel:hover .handle{color:var(--pearl)}
+a.channel:focus-visible{outline:1px solid var(--pearl);outline-offset:-3px}
 @media(max-width:860px){.channels{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.channels{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .foot img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .foot .b{font-family:var(--serif);font-size:20px}
-.foot .foot-mail{display:inline-block;margin-top:4px;color:var(--dim);font-size:13px;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
-.foot .foot-mail:hover{color:var(--ink)}
+.foot-mail{display:inline-block;margin-top:4px;padding:2px 0;color:var(--dim);font-size:12.5px;letter-spacing:.04em;transition:color .2s}
+.foot-mail:hover{color:var(--pearl)}
+.foot-mail:focus-visible{outline:1px solid var(--pearl);outline-offset:3px}
 .foot .c{margin-left:auto;color:var(--faint);font-size:12.5px;letter-spacing:.08em;text-align:right}
-.lb{position:fixed;inset:0;z-index:100;background:#050505;display:none;overflow-y:auto;padding:22px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.lb{position:fixed;inset:0;z-index:100;background:#050505;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:22px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .lb.on{display:block}
 .lb figure{width:100%;max-width:min(620px,94vw);min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
 .lb figure>*{flex:none}
@@ -279,6 +326,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + max(env(safe-
 #lbImg{max-height:76svh;max-width:100%;width:auto;margin:0 auto;object-fit:contain}
 .lb.has-films #lbImg{max-height:72svh}
 .lb figcaption{text-align:center;justify-self:stretch}
+.lb .color-strip{grid-column:1;justify-content:center;margin-top:18px}
+.lb .color-strip[hidden]{display:none}
 .lb.has-films figcaption{grid-column:1}
 .lb.has-films .lb-films{grid-column:2;grid-row:1/span 2}
 .lb .t{font-family:var(--serif);font-size:24px}
@@ -290,15 +339,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 calc(56px + max(env(safe-
    the play disc starts them with sound, as in the FILMS section. */
 .lb-films{display:none}
 .lb.has-films .lb-films{display:block}
-/* Story note under the image and films — only the first jagae shoe
-   carries one for now. */
-.lb-story{display:none;grid-column:1/-1;justify-self:center;width:100%;max-width:640px;text-align:left;border-top:1px solid var(--line);padding-top:30px;margin-top:6px}
-.lb.has-story .lb-story{display:block}
-.lb-story-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
-.lb-story h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.4vw,32px);line-height:1.35;margin-bottom:20px}
-.lb-story p{color:var(--dim);font-size:15.5px;line-height:1.85;margin-bottom:16px}
-.lb-story p:last-child{margin-bottom:0}
-html[lang="ko"] .lb-story p{line-height:1.95}
 .lb-films-title{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
 html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 .lb .films-row{display:grid;overflow:visible;margin:0;padding:0;gap:18px;justify-content:center}
@@ -306,12 +346,24 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 .lb .films-row.count-2{grid-template-columns:repeat(2,min(232px,40vw))}
 .lb .film-card{flex:none;min-width:0}
 .lb .film-card h3{font-size:19px}
+/* STORY — below the large image and related films in the detail
+   view of a work that carries one. The whole detail view scrolls,
+   so the full text is readable on phones too. */
+.lb-story{width:100%;max-width:640px;margin:64px auto 8px;padding-top:44px;border-top:1px solid var(--line);text-align:left}
+.lb-story[hidden]{display:none}
+.lb-story-label{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.lb-story h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4.4vw,38px);line-height:1.3;letter-spacing:.01em;margin-bottom:28px}
+.lb-story p{color:#cfc9be;font-size:16px;line-height:1.95;margin-bottom:22px;word-break:keep-all}
+.lb-story p:last-child{margin-bottom:0;color:var(--ink)}
+.lb-story p.story-question{font-family:var(--serif);font-style:italic;font-size:clamp(21px,3vw,25px);line-height:1.5;color:var(--ink);margin:34px 0}
+html[lang="ko"] .lb-story p{font-size:15.5px}
 @media(max-width:860px){
   .lb{padding:16px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .lb.has-films .lb-media{grid-template-columns:minmax(0,1fr)}
   .lb.has-films .lb-films{grid-column:1;grid-row:auto}
   .lb.has-films #lbImg{max-height:54svh}
   .lb .films-row.count-1,.lb .films-row.count-2{grid-template-columns:min(300px,84vw)}
+  .lb-story{margin-top:48px;padding-top:36px}
 }
 /* Small play mark on cards whose detail view carries a film */
 .work-play{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(242,239,233,.55);background:rgba(5,5,5,.55);backdrop-filter:blur(4px);display:grid;place-items:center;pointer-events:none}
@@ -333,11 +385,12 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 .lb-ph{position:relative;width:fit-content;max-width:100%;margin:0 auto}
 /* FILMS — vertical 9:16 cards on the home page below the hero, and
    again inside the 1.1.1.1 Jagae category. The combined film leads,
-   followed by the four colours; a sideways swipe row on phones.
-   Tap plays with sound. */
+   followed by the four boot colours and the two gat model films —
+   seven across on desktop so the row stays one line; a sideways
+   swipe row on phones. Tap plays with sound. */
 .home-films{display:none;background:var(--bg2);border-top:1px solid var(--line);scroll-margin-top:84px}
 .home-films.active{display:block}
-.films-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.films-row{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
 .film-card{min-width:0}
 .film-card.featured .film-ph{border-color:rgba(217,200,189,.55)}
 .film-ph{aspect-ratio:9/16;background:#050505;overflow:hidden;border:1px solid var(--line)}
@@ -351,13 +404,13 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 .film-card.started .film-play{display:none}
 .film-card.started .ai-mark{bottom:54px}
 .film-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-top:16px}
-.film-meta .work-code{letter-spacing:.14em;font-size:10.5px}
+.film-meta .work-code{letter-spacing:.08em;font-size:10px;white-space:nowrap}
 .film-dur{margin-left:auto;font-size:11px;letter-spacing:.2em;color:var(--faint);white-space:nowrap}
-.film-card h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.3;margin-top:6px}
+.film-card h3{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.3;margin-top:6px}
 .films-hint{display:none;color:var(--faint);font-size:12.5px;margin-top:2px}
 .films-more{margin-top:30px;margin-bottom:0}
 @media(max-width:1080px) and (min-width:861px){
-  .films-row{grid-template-columns:repeat(3,1fr)}
+  .films-row{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:860px){
   .home-films{scroll-margin-top:136px}
@@ -424,9 +477,9 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 
 <section id="films" class="home-films" data-page="home">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">1.1.1.1</span><h2 data-t="filmsH">Films</h2><span class="sec-side" data-t="filmsSide">Jagae EP.01 · Five films</span></div>
+    <div class="sec-head reveal"><span class="sec-num">1.1.1.1</span><h2 data-t="filmsH">Films</h2><span class="sec-side" data-t="filmsSide">Jagae EP.01 · Seven films</span></div>
     <div class="films-row" id="homeFilms"></div>
-    <p class="films-hint" data-t="filmsHint">Swipe sideways for all five films</p>
+    <p class="films-hint" data-t="filmsHint">Swipe sideways for all seven films</p>
     <a class="cat-viewall films-more" href="#cat-1.1.1.1" data-cat-link="1.1.1.1"><span data-t="filmsCatLink">1.1.1.1 Jagae — view in its category</span><span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -445,10 +498,10 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
 
 <section id="designs" class="page" data-page="designs" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-t="worksH">Designs</h2><span class="sec-side" data-t="worksSide">Eight studies</span></div>
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 data-t="worksH">Designs</h2><span class="sec-side" data-t="worksSide">Four studies</span></div>
     <p class="lede reveal" data-t="worksLede">Not finished products, but <strong>where each idea stands today</strong>. Every image is an AI concept; real-sample testing follows.</p>
     <div class="filters" id="filters"></div>
-    <div class="works" id="worksGrid"></div>
+    <div id="worksGrid"></div>
   </div>
 </section>
 
@@ -464,7 +517,6 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
     <p class="sub-preparing" data-t="subPreparing">This page is being prepared. The record will accumulate here.</p>
   </div>
 </section>
-
 
 <section id="about" class="page" data-page="about">
   <div class="wrap">
@@ -507,13 +559,14 @@ html[lang="ko"] .lb-films-title{letter-spacing:.12em;font-size:12.5px}
   <figure>
     <div class="lb-media">
       <div class="lb-ph" data-ai-mark="lg"><img id="lbImg" src="assets/symbol.png" alt=""></div>
+      <div class="color-strip" id="lbColors" hidden></div>
       <figcaption><div class="t" id="lbTitle"></div><div class="d" id="lbDesc"></div></figcaption>
       <div class="lb-films" id="lbFilmsBox">
         <div class="lb-films-title" id="lbFilmsTitle">Films</div>
         <div class="films-row" id="lbFilms"></div>
       </div>
-      <div class="lb-story" id="lbStory"></div>
     </div>
+    <article class="lb-story" id="lbStory" hidden></article>
   </figure>
 </div>
 
@@ -524,8 +577,8 @@ en:{
   title:"context.shin — Dongho Shin",
   meta:"Design · AI · Fashion · Performance. By intention, revealed in movement.",
   navHome:"Home",navFilms:"Films",navCategories:"Categories",navDesigns:"Designs",navProposals:"Concept Proposals",navAbout:"About",navContact:"Contact",
-  filmsH:"Films",filmsSide:"Jagae EP.01 · Five films",
-  filmsHint:"Swipe sideways for all five films",
+  filmsH:"Films",filmsSide:"Jagae EP.01 · Seven films",
+  filmsHint:"Swipe sideways for all seven films",
   filmsCatLink:"1.1.1.1 Jagae — view in its category",
   filmPlay:"Play with sound: ",filmSec:"8 sec",
   langHead:"Language",langLabel:"Language",
@@ -544,7 +597,7 @@ en:{
   heroSlide2:"Show the jagae boot and fedora",
   mapH:"Categories",mapSide:"Categories 1–5",
   mapLede:"Every piece of work at context.shin is filed under a number. <strong>From design and concept proposals to people, movement, and context</strong> — open a number to unfold the map.",
-  worksH:"Designs",worksSide:"Eight studies",
+  worksH:"Designs",worksSide:"Four studies",
   worksLede:"Not finished products, but <strong>where each idea stands today</strong>. Every image is an AI concept; real-sample testing follows.",
   proposalsH:"Concept Proposals",proposalsSide:"Unofficial · Not for sale",
   proposalsLede:"Concepts proposed to brands — <strong>unofficial proposals, not official collaborations and not for sale</strong>.",
@@ -560,14 +613,15 @@ en:{
   footFields:"Design · AI · Fashion",
   lbLabel:"View work larger",lbClose:"Close",soon:"Coming soon",
   backCats:"Back to categories",subChildren:"Sub-categories",subWorks:"Designs in this category",subSoon:"Images & records coming soon",subPreparing:"This page is being prepared. The record will accumulate here.",
-  viewCatAll:"View all in this category"
+  viewCatAll:"View all in this category",
+  colorOthers:"Other colours",colorMain:"Main"
 },
 ko:{
   title:"context.shin — 신동호",
   meta:"디자인 · AI · 패션 · 공연. 의념으로, 움직임으로 드러낸다.",
   navHome:"홈",navFilms:"영상",navCategories:"카테고리",navDesigns:"디자인",navProposals:"컨셉트 제안",navAbout:"소개",navContact:"연락",
-  filmsH:"영상",filmsSide:"자개 EP.01 · 영상 다섯 개",
-  filmsHint:"옆으로 넘기면 다섯 영상을 모두 볼 수 있습니다",
+  filmsH:"영상",filmsSide:"자개 EP.01 · 영상 일곱 개",
+  filmsHint:"옆으로 넘기면 일곱 영상을 모두 볼 수 있습니다",
   filmsCatLink:"1.1.1.1 자개 카테고리에서 보기",
   filmPlay:"소리와 함께 재생: ",filmSec:"8초",
   langHead:"언어",langLabel:"언어 선택",
@@ -586,7 +640,7 @@ ko:{
   heroSlide2:"자개 부츠와 페도라 보기",
   mapH:"카테고리",mapSide:"카테고리 1–5",
   mapLede:"context.shin의 모든 작업은 번호를 달고 쌓입니다. <strong>디자인과 컨셉트 제안에서 시작해 사람, 움직임, 맥락으로</strong> — 번호를 눌러 지도를 펼쳐 보세요.",
-  worksH:"디자인",worksSide:"여덟 가지 시안",
+  worksH:"디자인",worksSide:"네 가지 시안",
   worksLede:"완성품이 아니라 <strong>과정의 현재 위치</strong>를 보여줍니다. 모든 이미지는 AI 시안이며, 실물 샘플 검증이 이어지는 중입니다.",
   proposalsH:"컨셉트 제안",proposalsSide:"비공식 · 판매용 아님",
   proposalsLede:"브랜드에 제안하는 콘셉트입니다. <strong>비공식 제안이며, 공식 협업이 아니고 판매용도 아닙니다.</strong>",
@@ -602,7 +656,8 @@ ko:{
   footFields:"디자인 · AI · 패션",
   lbLabel:"작품 크게 보기",lbClose:"닫기",soon:"준비 중",
   backCats:"카테고리로 돌아가기",subChildren:"하위 카테고리",subWorks:"이 카테고리의 디자인",subSoon:"이미지와 기록 준비 중",subPreparing:"이 페이지는 준비 중입니다. 기록이 이곳에 쌓일 예정입니다.",
-  viewCatAll:"이 카테고리 전체 보기"
+  viewCatAll:"이 카테고리 전체 보기",
+  colorOthers:"다른 색상",colorMain:"대표"
 }};
 var CATS=[
  {no:"1",name:{en:"DESIGN",ko:"디자인"},
@@ -662,99 +717,144 @@ var SUBCATS={
  "5.2":{name:{en:"Street · Exhibitions",ko:"거리 · 전시"},desc:{en:"Scenes from the street and exhibitions — where the next idea comes from.",ko:"거리와 전시에서 본 장면들. 다음 아이디어가 오는 자리입니다."}},
  "5.3":{name:{en:"Working with AI",ko:"AI 협업 기록"},desc:{en:"Where working with AI went wrong, where it was fixed, and what was learned each time.",ko:"AI와 협업하며 틀린 지점과 고친 지점, 그때마다 배운 것을 남깁니다."}}
 };
-/* Shared story for the jagae gat and fedora detail views. */
-var HAT_STORY={title:{en:"From Shoes to Hats",ko:"구두에서 모자로"},
- body:{en:["This idea came from struggling with the jagae shoe.",
-           "Shoes bend and collide with every step. The more beautiful the mother-of-pearl, the more that movement becomes its greatest enemy. So what about a place that moves less?",
-           "A hat flexes and rubs far less than a shoe. Its broad, gentle surfaces let the mother-of-pearl pattern spread larger and in more varied ways. It is also easier to bring into reality than a shoe.",
-           "The traditional gat is usually black. But now it can take on other colours — cherry, white, yellow. When colour and the light of mother-of-pearl are laid over the gat's composed black, it gains an entirely different expression.",
-           "Its wide brim changes the angle of the light with the slightest movement of the head, so the mother-of-pearl keeps shifting. It is more captivating worn than captured in a single photograph.",
-           "The fedora is different again. Korean mother-of-pearl patterns enter a Western hat form, and East and West meet within a single object.",
-           "The imagination that stalled at the shoe comes a little closer to reality in the hat."],
-       ko:["자개 구두를 고민하다가 나온 아이디어다.",
-           "구두는 걸을 때마다 접히고 부딪힌다. 아름다운 자개일수록 그 움직임이 가장 큰 적이 된다. 그렇다면 움직임이 적은 곳은 어떨까.",
-           "모자는 구두보다 굴곡과 마찰이 적다. 넓고 완만한 면이 있어 자개 문양을 더 크게, 더 다양하게 펼칠 수 있다. 구두보다 현실로 만들기도 좋다.",
-           "전통 갓은 주로 검정이다. 하지만 이제는 체리, 흰색, 노랑처럼 여러 색으로 바꿀 수 있다. 검정 갓의 단정함 위에 색과 자개빛이 얹히면 전혀 다른 표정이 된다.",
-           "넓은 챙은 고개를 조금만 움직여도 빛을 받는 각도가 달라져 자개빛이 계속 변한다. 사진 한 장에 담기는 모습보다, 실제로 썼을 때 더 매력적인 이유다.",
-           "페도라는 또 다르다. 서양 모자의 형태에 한국 자개 문양이 들어가, 동서양이 한 물건 안에서 만난다.",
-           "구두에서 막혔던 상상이 모자에서는 조금 더 현실에 가까워진다."]}};
+/* One shared story for both hats: the same text appears in the
+   jagae gat and the jagae fedora detail views. */
+var HAT_STORY={
+ ko:{title:"구두에서 모자로",paras:[
+  "자개 구두를 고민하다가 나온 아이디어다.",
+  "구두는 걸을 때마다 접히고 부딪힌다. 아름다운 자개일수록 그 움직임이 가장 큰 적이 된다. 그렇다면 움직임이 적은 곳은 어떨까.",
+  "모자는 구두보다 굴곡과 마찰이 적다. 넓고 완만한 면이 있어 자개 문양을 더 크게, 더 다양하게 펼칠 수 있다. 구두보다 현실로 만들기도 좋다.",
+  "전통 갓은 주로 검정이다. 하지만 이제는 체리, 흰색, 노랑처럼 여러 색으로 바꿀 수 있다. 검정 갓의 단정함 위에 색과 자개빛이 얹히면 전혀 다른 표정이 된다.",
+  "넓은 챙은 고개를 조금만 움직여도 빛을 받는 각도가 달라져 자개빛이 계속 변한다. 사진 한 장에 담기는 모습보다, 실제로 썼을 때 더 매력적인 이유다.",
+  "페도라는 또 다르다. 서양 모자의 형태에 한국 자개 문양이 들어가, 동서양이 한 물건 안에서 만난다.",
+  "구두에서 막혔던 상상이 모자에서는 조금 더 현실에 가까워진다."]},
+ en:{title:"From Shoes to Hats",paras:[
+  "This idea came from struggling with the jagae shoe.",
+  "Shoes bend and collide with every step. The more beautiful the mother-of-pearl, the more that movement becomes its greatest enemy. So what about a place that moves less?",
+  "A hat flexes and rubs far less than a shoe. Its broad, gentle surfaces let the mother-of-pearl pattern spread larger and in more varied ways. It is also easier to bring into reality than a shoe.",
+  "The traditional gat is usually black. But now it can take on other colours — cherry, white, yellow. When colour and the light of mother-of-pearl are laid over the gat's composed black, it gains an entirely different expression.",
+  "Its wide brim changes the angle of the light with the slightest movement of the head, so the mother-of-pearl keeps shifting. It is more captivating worn than captured in a single photograph.",
+  "The fedora is different again. Korean mother-of-pearl patterns enter a Western hat form, and East and West meet within a single object.",
+  "The imagination that stalled at the shoe comes a little closer to reality in the hat."]}};
 var WORKS=[
  {img:"assets/jagae-first.webp",code:"1.1.1.1 · Jagae EP.01",cat:"shoes",light:true,films:["black","combined"],short:{en:"Jagae EP.01",ko:"자개 EP.01"},
   title:{en:"The First Jagae Shoe — Peony and Crane",ko:"첫 번째 자개 구두 — 모란과 학"},
   desc:{en:"The first concept, where everything began. A mother-of-pearl peony on the toe of a black boot; a crane with clouds and waves at the heel.",
         ko:"모든 작업의 시작이 된 첫 시안. 검정 부츠 앞코에 자개 모란을, 뒤꿈치에 학과 구름·파도를 얹었습니다."},
-  stage:{en:"Origin",ko:"시작점"},
-  story:{title:{en:"From Imagination to Reality",ko:"상상이 현실이 되기까지"},
-   body:{en:["I used AI to create an image that had existed only in my imagination. The result was far more beautiful than I expected, so I decided to try making it into a real product.",
-             "Reality, however, was not so forgiving. If made exactly as pictured, the mother-of-pearl would crack and break away the moment the shoes were worn. Yet I could not simply make them and keep them on display.",
-             "I searched for similar materials and tried painting, but none of it was easy. Perhaps, for now, it is a beautiful image that exists only in the imagination, like a unicorn.",
-             "Does that mean I have failed?",
-             "No. There must be a method I have not discovered yet. Even if it takes time, I will keep searching for new materials and methods, experimenting and taking on the challenge.",
-             "All of this is simply part of the experience and process of turning imagination into reality."],
-         ko:["AI로 상상만 하던 이미지를 만들어 보았다. 결과는 예상보다 훨씬 아름다웠다. 그래서 직접 제품으로 만들어 보기로 했다.",
-             "하지만 현실은 녹록지 않았다. 이미지 그대로 제작한다면 신고 다니는 순간 자개는 깨지고 부서져 나갈 것이다. 그렇다고 만들어 놓고 모셔두기만 할 수는 없지 않은가.",
-             "비슷한 소재를 찾아보고 페인팅도 시도해 보았다. 하지만 어느 하나 만만한 게 없었다. 어쩌면 지금은 유니콘처럼 상상 속에만 존재하는 아름다운 이미지일지도 모른다.",
-             "그렇다면 나는 실패한 걸까?",
-             "아니다. 아직 내가 발견하지 못한 방법이 분명 있을 것이다. 조금 느리더라도 새로운 소재와 방법을 찾아 끊임없이 실험하고 도전할 것이다.",
-             "이 모든 것은 상상을 현실로 만들어가는 하나의 경험이자 과정일 뿐이다."]}}},
- {img:"assets/jagae-cherry.webp",code:"1.1.1.1 · Jagae — Cherry",cat:"shoes",light:true,films:["cherry"],short:{en:"Cherry boot",ko:"체리색 부츠"},
-  title:{en:"The Cherry Jagae Boot — Peony and Crane",ko:"체리색 자개 부츠 — 모란과 학"},
-  desc:{en:"The first jagae shoe in cherry red, with the mother-of-pearl reduced. A peony branch spreads over the toe, while a crane crosses clouds and waves at the heel.",
-        ko:"첫 번째 자개 구두를 체리색으로 바꾸고 자개 양을 줄인 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지릅니다."},
-  stage:{en:"AI concept",ko:"AI 시안"}},
- {img:"assets/jagae-black-pair.webp",code:"1.1.1.1 · Jagae — Black Pair",cat:"shoes",light:true,films:["black"],short:{en:"Black pair",ko:"검정 한 켤레"},
-  title:{en:"A Pair of Black Jagae Boots — Peony, Crane, and Waves",ko:"검정 자개 부츠 한 켤레 — 모란과 학, 파도"},
-  desc:{en:"A pair of black lace-up boots. A mother-of-pearl peony branch runs across the toe, a crane crosses clouds and waves at the heel, and geometric jagae bands curve between them.",
-        ko:"검정 레이스업 부츠 한 켤레. 앞코에는 자개 모란 가지가 이어지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 기하 문양 자개 띠가 곡선으로 연결합니다."},
-  stage:{en:"AI concept",ko:"AI 시안"}},
- {img:"assets/jagae-white.webp",code:"1.1.1.1 · Jagae — White",cat:"shoes",light:true,films:["white"],short:{en:"White boot",ko:"흰색 부츠"},
-  title:{en:"The White Jagae Boot — Peony and Crane",ko:"흰색 자개 부츠 — 모란과 학"},
-  desc:{en:"The jagae boot in white, with the mother-of-pearl kept light. A peony branch spreads over the toe, a crane crosses clouds and waves at the heel, and a narrow geometric jagae band curves between them.",
-        ko:"자개 양을 줄인 흰색 부츠 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 좁은 기하 문양 자개 띠가 곡선으로 연결합니다."},
-  stage:{en:"AI concept",ko:"AI 시안"}},
- {img:"assets/jagae-yellow.webp",code:"1.1.1.1 · Jagae — Yellow",cat:"shoes",light:true,films:["yellow"],short:{en:"Yellow boot",ko:"노랑 부츠"},
-  title:{en:"The Yellow Jagae Boot — Peony and Crane",ko:"노랑 자개 부츠 — 모란과 학"},
-  desc:{en:"The jagae boot in yellow, with the mother-of-pearl kept light. A peony branch spreads over the toe, a crane crosses clouds and waves at the heel, and a narrow geometric jagae band curves between them.",
-        ko:"자개 양을 줄인 노랑 부츠 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 좁은 기하 문양 자개 띠가 곡선으로 연결합니다."},
-  stage:{en:"AI concept",ko:"AI 시안"}},
+  /* This story lives only in this first shoe's detail view — not on
+     the main page, the category, the About text, or any other
+     colour's detail view. */
+  storyRepOnly:true,
+  story:{
+   ko:{title:"상상이 현실이 되기까지",paras:[
+    "AI로 상상만 하던 이미지를 만들어 보았다. 결과는 예상보다 훨씬 아름다웠다. 그래서 직접 제품으로 만들어 보기로 했다.",
+    "하지만 현실은 녹록지 않았다. 이미지 그대로 제작한다면 신고 다니는 순간 자개는 깨지고 부서져 나갈 것이다. 그렇다고 만들어 놓고 모셔두기만 할 수는 없지 않은가.",
+    "비슷한 소재를 찾아보고 페인팅도 시도해 보았다. 하지만 어느 하나 만만한 게 없었다. 어쩌면 지금은 유니콘처럼 상상 속에만 존재하는 아름다운 이미지일지도 모른다.",
+    "그렇다면 나는 실패한 걸까?",
+    "아니다. 아직 내가 발견하지 못한 방법이 분명 있을 것이다. 조금 느리더라도 새로운 소재와 방법을 찾아 끊임없이 실험하고 도전할 것이다.",
+    "이 모든 것은 상상을 현실로 만들어가는 하나의 경험이자 과정일 뿐이다."]},
+   en:{title:"From Imagination to Reality",paras:[
+    "I used AI to create an image that had existed only in my imagination. The result was far more beautiful than I expected, so I decided to try making it into a real product.",
+    "Reality, however, was not so forgiving. If made exactly as pictured, the mother-of-pearl would crack and break away the moment the shoes were worn. Yet I could not simply make them and keep them on display.",
+    "I searched for similar materials and tried painting, but none of it was easy. Perhaps, for now, it is a beautiful image that exists only in the imagination, like a unicorn.",
+    "Does that mean I have failed?",
+    "No. There must be a method I have not discovered yet. Even if it takes time, I will keep searching for new materials and methods, experimenting and taking on the challenge.",
+    "All of this is simply part of the experience and process of turning imagination into reality."]}},
+  /* The black shoe is the representative image and keeps its full
+     size everywhere. Cherry, white, and yellow are its other
+     colours — small thumbnails under the representative image,
+     never separate design items. Each colour carries its own
+     title, description, stage, and film(s); the story above stays
+     with the black representative only. */
+  colors:[
+   {img:"assets/jagae-first.webp",rep:true,name:{en:"Black",ko:"검정"},short:{en:"Black boot",ko:"검정 부츠"},
+    code:"1.1.1.1 · Jagae EP.01",films:["black","combined"],
+    title:{en:"The First Jagae Shoe — Peony and Crane",ko:"첫 번째 자개 구두 — 모란과 학"},
+    desc:{en:"The first concept, where everything began. A mother-of-pearl peony on the toe of a black boot; a crane with clouds and waves at the heel.",
+          ko:"모든 작업의 시작이 된 첫 시안. 검정 부츠 앞코에 자개 모란을, 뒤꿈치에 학과 구름·파도를 얹었습니다."},
+    stage:{en:"Origin",ko:"시작점"}},
+   {img:"assets/jagae-cherry.webp",name:{en:"Cherry",ko:"체리"},short:{en:"Cherry boot",ko:"체리색 부츠"},
+    code:"1.1.1.1 · Jagae — Cherry",films:["cherry"],
+    title:{en:"The Cherry Jagae Boot — Peony and Crane",ko:"체리색 자개 부츠 — 모란과 학"},
+    desc:{en:"The first jagae shoe in cherry red, with the mother-of-pearl reduced. A peony branch spreads over the toe, while a crane crosses clouds and waves at the heel.",
+          ko:"첫 번째 자개 구두를 체리색으로 바꾸고 자개 양을 줄인 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지릅니다."},
+    stage:{en:"AI concept",ko:"AI 시안"}},
+   {img:"assets/jagae-white.webp",name:{en:"White",ko:"흰색"},short:{en:"White boot",ko:"흰색 부츠"},
+    code:"1.1.1.1 · Jagae — White",films:["white"],
+    title:{en:"The White Jagae Boot — Peony and Crane",ko:"흰색 자개 부츠 — 모란과 학"},
+    desc:{en:"The jagae boot in white, with the mother-of-pearl kept light. A peony branch spreads over the toe, a crane crosses clouds and waves at the heel, and a narrow geometric jagae band curves between them.",
+          ko:"자개 양을 줄인 흰색 부츠 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 좁은 기하 문양 자개 띠가 곡선으로 연결합니다."},
+    stage:{en:"AI concept",ko:"AI 시안"}},
+   {img:"assets/jagae-yellow.webp",name:{en:"Yellow",ko:"노랑"},short:{en:"Yellow boot",ko:"노랑 부츠"},
+    code:"1.1.1.1 · Jagae — Yellow",films:["yellow"],
+    title:{en:"The Yellow Jagae Boot — Peony and Crane",ko:"노랑 자개 부츠 — 모란과 학"},
+    desc:{en:"The jagae boot in yellow, with the mother-of-pearl kept light. A peony branch spreads over the toe, a crane crosses clouds and waves at the heel, and a narrow geometric jagae band curves between them.",
+          ko:"자개 양을 줄인 노랑 부츠 시안. 앞코에는 모란 가지가 번지고, 뒤꿈치에서는 학이 구름과 파도를 가로지르며, 그 사이를 좁은 기하 문양 자개 띠가 곡선으로 연결합니다."},
+    stage:{en:"AI concept",ko:"AI 시안"}}],
+  stage:{en:"Origin",ko:"시작점"}},
  {img:"assets/collar-bowtie.webp",code:"1.1.1.2 · Collar · Bow Tie",cat:"shoes",short:{en:"Denim collar · Bow tie",ko:"데님 카라 · 나비넥타이"},
   title:{en:"A Denim Collar and a White Bow Tie",ko:"데님 카라와 흰 나비넥타이"},
   desc:{en:"An indigo denim shirt collar wrapped around the ankle of a black boot, a white bow tie where the button would be, and white ribbon laces running down from it. The representative image for the collar and bow tie category.",
         ko:"검정 부츠 발목에 인디고 데님 셔츠 카라를 두르고, 단추 자리에는 흰 나비넥타이를, 그 아래로는 흰 리본 끈을 이었습니다. 카라·나비넥타이 카테고리의 대표 이미지입니다."},
   stage:{en:"Representative",ko:"대표 시안"}},
- {img:"assets/jagae-gat.webp",code:"1.2.1.1 · Jagae — Gat",cat:"hats",films:["gat-male","gat-female"],short:{en:"Gat",ko:"갓"},
+ {img:"assets/jagae-gat.webp",code:"1.2.1.1 · Jagae — Gat",cat:"hats",short:{en:"Black gat",ko:"검정 갓"},
   title:{en:"A Jagae Gat — Peony, Crane, and Waves",ko:"자개 갓 — 모란과 학, 파도"},
   desc:{en:"Mother-of-pearl laid over a traditional black gat. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
         ko:"전통 검정 갓 위에 자개를 얹은 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."},
-  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY},
- {img:"assets/jagae-gat-cherry.webp",code:"1.2.1.1 · Jagae — Gat Cherry",cat:"hats",short:{en:"Cherry gat",ko:"체리 갓"},
-  title:{en:"A Cherry Jagae Gat",ko:"체리색 자개 갓"},
-  desc:{en:"The jagae gat in cherry. The traditional black gat opens into colour, with mother-of-pearl peony, crane, and waves over the deep red ground.",
-        ko:"체리색으로 바꾼 자개 갓 시안. 전통 검정 갓이 색을 입고, 짙은 붉은 바탕 위에 자개 모란과 학, 파도가 얹힙니다."},
-  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY},
- {img:"assets/jagae-gat-white.webp",code:"1.2.1.1 · Jagae — Gat White",cat:"hats",light:true,short:{en:"White gat",ko:"흰색 갓"},
-  title:{en:"A White Jagae Gat",ko:"흰색 자개 갓"},
-  desc:{en:"The jagae gat in white. Mother-of-pearl peony, crane, and waves read light against the pale ground.",
-        ko:"흰색으로 바꾼 자개 갓 시안. 밝은 바탕 위에서 자개 모란과 학, 파도가 가볍게 읽힙니다."},
-  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY},
- {img:"assets/jagae-gat-yellow.webp",code:"1.2.1.1 · Jagae — Gat Yellow",cat:"hats",light:true,short:{en:"Yellow gat",ko:"노랑 갓"},
-  title:{en:"A Yellow Jagae Gat",ko:"노랑 자개 갓"},
-  desc:{en:"The jagae gat in yellow, with the mother-of-pearl kept light over the warm ground.",
-        ko:"노랑으로 바꾼 자개 갓 시안. 따뜻한 바탕 위에 자개를 가볍게 얹었습니다."},
-  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY},
+  /* The black gat is the representative image and keeps its full
+     size everywhere. Cherry, white, and yellow are its other
+     colours — small thumbnails under the representative image,
+     never separate design items. Each colour carries its own male
+     and female model films, so picking a colour thumbnail in the
+     detail view swaps in that colour's pair. */
+  colors:[
+   {img:"assets/jagae-gat.webp",rep:true,films:["gat-male","gat-female"],name:{en:"Black",ko:"검정"},short:{en:"Black gat",ko:"검정 갓"},
+    code:"1.2.1.1 · Jagae — Gat",
+    title:{en:"A Jagae Gat — Peony, Crane, and Waves",ko:"자개 갓 — 모란과 학, 파도"},
+    desc:{en:"Mother-of-pearl laid over a traditional black gat. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
+          ko:"전통 검정 갓 위에 자개를 얹은 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."}},
+   {img:"assets/jagae-gat-cherry.webp",films:["gat-male-cherry","gat-female-cherry"],name:{en:"Cherry",ko:"체리"},short:{en:"Cherry gat",ko:"체리 갓"},
+    code:"1.2.1.1 · Jagae — Gat · Cherry",
+    title:{en:"A Cherry Jagae Gat — Peony, Crane, and Waves",ko:"체리색 자개 갓 — 모란과 학, 파도"},
+    desc:{en:"The same jagae gat in cherry red. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
+          ko:"같은 자개 갓을 체리색으로 바꾼 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."}},
+   {img:"assets/jagae-gat-white.webp",films:["gat-male-white","gat-female-white"],name:{en:"White",ko:"흰색"},short:{en:"White gat",ko:"흰색 갓"},
+    code:"1.2.1.1 · Jagae — Gat · White",
+    title:{en:"A White Jagae Gat — Peony, Crane, and Waves",ko:"흰색 자개 갓 — 모란과 학, 파도"},
+    desc:{en:"The same jagae gat in white. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
+          ko:"같은 자개 갓을 흰색으로 바꾼 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."}},
+   {img:"assets/jagae-gat-yellow.webp",films:["gat-male-yellow","gat-female-yellow"],name:{en:"Yellow",ko:"노랑"},short:{en:"Yellow gat",ko:"노랑 갓"},
+    code:"1.2.1.1 · Jagae — Gat · Yellow",
+    title:{en:"A Yellow Jagae Gat — Peony, Crane, and Waves",ko:"노랑 자개 갓 — 모란과 학, 파도"},
+    desc:{en:"The same jagae gat in yellow. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
+          ko:"같은 자개 갓을 노랑으로 바꾼 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."}}],
+  story:HAT_STORY,
+  stage:{en:"AI concept",ko:"AI 시안"}},
  {img:"assets/jagae-fedora.webp",code:"1.2.1.1 · Jagae — Fedora",cat:"hats",short:{en:"Fedora",ko:"페도라"},
   title:{en:"A Jagae Fedora — Crane over Waves",ko:"자개 페도라 — 파도 위의 학"},
   desc:{en:"The same jagae language on a black wool-felt fedora. A crane and clouds rise over waves on the crown, a geometric band circles the base, and a peony branch runs along the brim.",
         ko:"검정 울 펠트 페도라에 같은 자개 언어를 옮긴 시안. 몸통에는 파도 위로 학과 구름이 오르고, 기하 문양 띠가 밑을 두르며, 챙을 따라 모란 가지가 이어집니다."},
-  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY}
+  story:HAT_STORY,
+  stage:{en:"AI concept",ko:"AI 시안"}}
 ];
 var FILTERS=[["all","All","전체"],["shoes","Shoes","구두"],["hats","Hats","모자"]];
-/* The five jagae boot films: the combined film first, then the four
-   colours. Symbol watermark + ctxshin.com are burned in at the top
-   left, clear of the AI CONCEPT mark. Shown on the home page, inside
-   the 1.1.1.1 Jagae category, and in the detail view of each boot
-   design (a work's `films` list names its films by id — the first
-   jagae shoe carries the black film and the combined film). */
+/* In the All view the designs are grouped under these headings —
+   shoes first, then hats — instead of one mixed grid. The group
+   name follows the filter label, so it switches with the language. */
+var WORK_GROUPS=[{cat:"shoes",no:"1.1"},{cat:"hats",no:"1.2"}];
+function filterName(cat){
+  var f=FILTERS.filter(function(x){return x[0]===cat;})[0];
+  return f?(LANG==='ko'?f[2]:f[1]):cat;
+}
+/* The jagae films. Seven are listed — the combined boot film
+   first, then the four boot colours, then the male and female
+   model films of the black gat — on the home page and inside the
+   1.1.1.1 Jagae category. The cherry, white, and yellow gat model
+   films are detailOnly: thirteen would make the FILMS row too
+   long, so they appear only in the gat detail view when their
+   colour thumbnail is picked. Symbol watermark + ctxshin.com and
+   the AI CONCEPT mark are burned into every film. A work's or
+   colour's `films` list names its films by id. */
 var FILMS=[
  {id:"combined",src:"assets/film-jagae-combined.mp4",poster:"assets/film-jagae-combined-poster.jpg",code:"1.1.1.1 · EP.01",featured:true,
   dur:{en:"20 sec",ko:"20초"},title:{en:"Jagae EP.01 — The Combined Film",ko:"자개 EP.01 — 합본 영상"}},
@@ -769,28 +869,110 @@ var FILMS=[
  {id:"gat-male",src:"assets/film-jagae-gat-male.mp4",poster:"assets/film-jagae-gat-male-poster.jpg",code:"1.2.1.1 · Gat",
   dur:{en:"8 sec",ko:"8초"},title:{en:"The Jagae Gat, Worn — Male Model",ko:"자개 갓 착용 영상 — 남성 모델"}},
  {id:"gat-female",src:"assets/film-jagae-gat-female.mp4",poster:"assets/film-jagae-gat-female-poster.jpg",code:"1.2.1.1 · Gat",
-  dur:{en:"8 sec",ko:"8초"},title:{en:"The Jagae Gat, Worn — Female Model",ko:"자개 갓 착용 영상 — 여성 모델"}}
+  dur:{en:"8 sec",ko:"8초"},title:{en:"The Jagae Gat, Worn — Female Model",ko:"자개 갓 착용 영상 — 여성 모델"}},
+ {id:"gat-male-cherry",detailOnly:true,src:"assets/film-jagae-gat-male-cherry.mp4",poster:"assets/film-jagae-gat-male-cherry-poster.jpg",code:"1.2.1.1 · Gat · Cherry",
+  dur:{en:"10 sec",ko:"10초"},title:{en:"The Cherry Jagae Gat, Worn — Male Model",ko:"체리색 자개 갓 착용 영상 — 남성 모델"}},
+ {id:"gat-female-cherry",detailOnly:true,src:"assets/film-jagae-gat-female-cherry.mp4",poster:"assets/film-jagae-gat-female-cherry-poster.jpg",code:"1.2.1.1 · Gat · Cherry",
+  dur:{en:"10 sec",ko:"10초"},title:{en:"The Cherry Jagae Gat, Worn — Female Model",ko:"체리색 자개 갓 착용 영상 — 여성 모델"}},
+ {id:"gat-male-white",detailOnly:true,src:"assets/film-jagae-gat-male-white.mp4",poster:"assets/film-jagae-gat-male-white-poster.jpg",code:"1.2.1.1 · Gat · White",
+  dur:{en:"10 sec",ko:"10초"},title:{en:"The White Jagae Gat, Worn — Male Model",ko:"흰색 자개 갓 착용 영상 — 남성 모델"}},
+ {id:"gat-female-white",detailOnly:true,src:"assets/film-jagae-gat-female-white.mp4",poster:"assets/film-jagae-gat-female-white-poster.jpg",code:"1.2.1.1 · Gat · White",
+  dur:{en:"10 sec",ko:"10초"},title:{en:"The White Jagae Gat, Worn — Female Model",ko:"흰색 자개 갓 착용 영상 — 여성 모델"}},
+ {id:"gat-male-yellow",detailOnly:true,src:"assets/film-jagae-gat-male-yellow.mp4",poster:"assets/film-jagae-gat-male-yellow-poster.jpg",code:"1.2.1.1 · Gat · Yellow",
+  dur:{en:"10 sec",ko:"10초"},title:{en:"The Yellow Jagae Gat, Worn — Male Model",ko:"노랑 자개 갓 착용 영상 — 남성 모델"}},
+ {id:"gat-female-yellow",detailOnly:true,src:"assets/film-jagae-gat-female-yellow.mp4",poster:"assets/film-jagae-gat-female-yellow-poster.jpg",code:"1.2.1.1 · Gat · Yellow",
+  dur:{en:"10 sec",ko:"10초"},title:{en:"The Yellow Jagae Gat, Worn — Female Model",ko:"노랑 자개 갓 착용 영상 — 여성 모델"}}
 ];
+/* The films listed in the FILMS row (home page and 1.1.1.1
+   category) — everything except the detailOnly colour films. */
+function listedFilms(){
+  return FILMS.filter(function(f){return !f.detailOnly;});
+}
 function pauseAllFilms(except){
   document.querySelectorAll('.film-ph video').forEach(function(v){
     if(v!==except&&!v.paused)v.pause();
   });
 }
-function workFilms(w){
-  if(!w||!w.films)return [];
-  return w.films.map(function(id){
+function workFilms(w,colorIdx){
+  if(!w)return [];
+  var ids=(w.colors&&w.colors[colorIdx||0]&&w.colors[colorIdx||0].films)||w.films;
+  if(!ids)return [];
+  return ids.map(function(id){
     return FILMS.filter(function(f){return f.id===id;})[0];
   }).filter(Boolean);
 }
 function playBadge(w){
-  return workFilms(w).length
+  var has=w&&(w.films||(w.colors&&w.colors.some(function(c){return c.films&&c.films.length;})));
+  return has
     ? '<span class="work-play" aria-hidden="true"><span class="tri"></span></span>'
     : '';
+}
+/* Representative + other colours strip (see .color-strip in CSS).
+   Every colour, the representative first, is a small thumbnail of the
+   same image. Picking one swaps the main image in place; picking the
+   representative thumbnail brings the main image back. */
+function colorAria(w,c){
+  return LANG==='ko'
+    ? (c.short?c.short.ko:c.name.ko)+' 보기'
+    : 'Show the '+(c.short?c.short.en.toLowerCase():c.name.en.toLowerCase());
+}
+function colorStripHTML(w,compact){
+  if(!w.colors)return '';
+  return '<div class="color-strip'+(compact?' compact':'')+(w.light?' contain':'')+'">'+
+    '<span class="color-label"><span class="cl-top">'+T[LANG].colorOthers+'</span>'+
+    '<span class="cl-cur"></span></span>'+
+    w.colors.map(function(c,i){
+      return '<button type="button" class="color-thumb" data-color-idx="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+colorAria(w,c)+'">'+
+        '<img src="'+c.img+'" alt="" loading="lazy"></button>';
+    }).join('')+'</div>';
+}
+function bindColorStrip(root,w,initialIdx,onPick){
+  var strip=root.querySelector('.color-strip');
+  if(!strip||!w.colors)return;
+  function show(idx){
+    strip.querySelectorAll('[data-color-idx]').forEach(function(b){
+      var on=Number(b.getAttribute('data-color-idx'))===idx;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    var cur=strip.querySelector('.cl-cur');
+    if(cur){
+      var c=w.colors[idx];
+      cur.textContent=c.rep
+        ? c.name[LANG]+(LANG==='ko'?' · '+T[LANG].colorMain:' — '+T[LANG].colorMain.toLowerCase())
+        : c.name[LANG];
+    }
+  }
+  show(initialIdx||0);
+  strip.querySelectorAll('[data-color-idx]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var idx=Number(b.getAttribute('data-color-idx'));
+      show(idx);
+      onPick(w.colors[idx],idx);
+    });
+  });
+}
+/* Swap a design card's main image and text to the picked colour.
+   The card itself — and the representative image's size — never
+   changes; only the colour shown in it does. */
+function applyCardColor(card,w,c,idx){
+  card.dataset.colorIdx=idx;
+  var img=card.querySelector('.ph > img');
+  if(img){img.src=c.img;img.alt=c.title[LANG];}
+  var code=card.querySelector('.work-code');
+  if(code)code.textContent=c.code;
+  var h=card.querySelector('h3,h4');
+  if(h)h.textContent=c.title[LANG];
+  var p=card.querySelector('p');
+  if(p)p.textContent=c.desc[LANG];
+  var st=card.querySelector('.stage');
+  if(st&&c.stage)st.textContent=c.stage[LANG];
 }
 function renderFilms(el,list){
   if(!el)return;
   el.querySelectorAll('video').forEach(function(v){v.pause();});
-  el.innerHTML=(list||FILMS).map(function(f){
+  el.innerHTML=(list||listedFilms()).map(function(f){
     return '<article class="film-card'+(f.featured?' featured':'')+'"><div class="ph film-ph">'+
       '<video src="'+f.src+'" poster="'+f.poster+'" preload="none" playsinline aria-label="'+f.title[LANG]+'"></video>'+
       '<button type="button" class="film-play" aria-label="'+T[LANG].filmPlay+f.title[LANG]+'"><span class="disc" aria-hidden="true"><span class="tri"></span></span></button></div>'+
@@ -901,7 +1083,7 @@ function renderCats(){
         ? '<li class="'+(t[3]||'')+'"><a class="tree-link" href="#cat-'+t[0]+'" data-cat-link="'+t[0]+'">'+inner+'<span class="tree-arrow" aria-hidden="true">→</span></a></li>'
         : '<li class="'+(t[3]||'')+'">'+inner+'</li>';
       /* Every category row shows the photos filed directly under it —
-         shoes, hats, hood, and mask alike, not just the hats — so the
+         shoes and hats alike — so the
          unfolded map previews all the work. Tapping a photo enlarges it;
          tapping the row opens that category's page with the full gallery
          (its own designs plus every descendant category's). */
@@ -909,7 +1091,16 @@ function renderCats(){
       if(direct.length){
         row+='<li class="cat-photos count-'+direct.length+'">'+direct.map(function(w){
           var cap=w.short?w.short[LANG]:w.title[LANG];
-          return '<button type="button" class="cat-photo" data-img="'+w.img+'" aria-label="'+w.title[LANG]+'"><span class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</span><span class="cap">'+t[0]+' · '+cap+'</span></button>';
+          var photo='<span class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</span>';
+          if(w.colors){
+            /* Representative photo at its usual preview size, its
+               other colours as small thumbnails beneath it. */
+            return '<div class="cat-photo" data-img="'+w.img+'" data-color-idx="0">'+
+              '<button type="button" class="cat-photo-main" aria-label="'+w.title[LANG]+'">'+photo+'</button>'+
+              colorStripHTML(w,true)+
+              '<span class="cap">'+t[0]+' · '+cap+'</span></div>';
+          }
+          return '<button type="button" class="cat-photo" data-img="'+w.img+'" aria-label="'+w.title[LANG]+'">'+photo+'<span class="cap">'+t[0]+' · '+cap+'</span></button>';
         }).join('')+'</li>';
       }
       return row;
@@ -932,10 +1123,22 @@ function renderCats(){
       });
     }
     d.querySelectorAll('.cat-photo').forEach(function(b){
-      b.addEventListener('click',function(){
-        var w=WORKS.filter(function(x){return x.img===b.getAttribute('data-img');})[0];
-        if(w)openLb(w);
+      var w=WORKS.filter(function(x){return x.img===b.getAttribute('data-img');})[0];
+      if(!w)return;
+      var main=b.querySelector('.cat-photo-main')||b;
+      main.addEventListener('click',function(){
+        openLb(w,Number(b.dataset.colorIdx||0));
       });
+      if(w.colors){
+        bindColorStrip(b,w,0,function(c,idx){
+          b.dataset.colorIdx=idx;
+          var img=b.querySelector('.ph > img');
+          if(img){img.src=c.img;img.alt=c.title[LANG];}
+          main.setAttribute('aria-label',c.title[LANG]);
+          var cap=b.querySelector('.cap');
+          if(cap)cap.textContent=w.code.split(' ')[0]+' · '+(c.short?c.short[LANG]:c.title[LANG]);
+        });
+      }
     });
     el.appendChild(d);
   });
@@ -951,26 +1154,52 @@ function renderFilters(){
   });
 }
 function applyFilter(){
-  document.querySelectorAll('#worksGrid .work').forEach(function(w){
+  /* All shows every group with its heading; a single category hides
+     the other group and drops the heading, as before. */
+  var grid=document.getElementById('worksGrid');
+  grid.classList.toggle('solo',activeFilter!=='all');
+  grid.querySelectorAll('.works-group').forEach(function(g){
+    g.classList.toggle('hide',activeFilter!=='all'&&g.dataset.cat!==activeFilter);
+  });
+  grid.querySelectorAll('.work').forEach(function(w){
     w.classList.toggle('hide',activeFilter!=='all'&&w.dataset.cat!==activeFilter);
   });
 }
 function renderWorks(){
   var el=document.getElementById('worksGrid');el.innerHTML='';
-  WORKS.forEach(function(w){
-    var a=document.createElement('article');
-    a.className='work reveal'+(revealed?' in':'');a.dataset.cat=w.cat;
-    a.innerHTML='<div class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</div>'+
-      '<div class="work-meta"><span class="work-code">'+w.code+'</span></div><h3>'+w.title[LANG]+'</h3><p>'+w.desc[LANG]+'</p><span class="stage">'+w.stage[LANG]+'</span>';
-    a.addEventListener('click',function(){openLb(w)});
-    el.appendChild(a);
+  WORK_GROUPS.forEach(function(group){
+    var list=WORKS.filter(function(w){return w.cat===group.cat;});
+    if(!list.length)return;
+    var sec=document.createElement('div');
+    sec.className='works-group';sec.dataset.cat=group.cat;
+    var count=LANG==='ko'
+      ? list.length+'가지'
+      : list.length+(list.length===1?' study':' studies');
+    sec.innerHTML='<div class="works-group-head"><span class="works-group-no">'+group.no+'</span>'+
+      '<h3>'+filterName(group.cat)+'</h3>'+
+      '<span class="works-group-count">'+count+'</span></div>'+
+      '<div class="works"></div>';
+    var grid=sec.querySelector('.works');
+    list.forEach(function(w){
+      var a=document.createElement('article');
+      a.className='work reveal'+(revealed?' in':'');a.dataset.cat=w.cat;
+      a.innerHTML='<div class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</div>'+
+        colorStripHTML(w)+
+        '<div class="work-meta"><span class="work-code">'+w.code+'</span></div><h4>'+w.title[LANG]+'</h4><p>'+w.desc[LANG]+'</p><span class="stage">'+w.stage[LANG]+'</span>';
+      a.dataset.colorIdx=0;
+      if(w.colors)bindColorStrip(a,w,0,function(c,idx){applyCardColor(a,w,c,idx);});
+      a.addEventListener('click',function(){openLb(w,Number(a.dataset.colorIdx||0))});
+      grid.appendChild(a);
+    });
+    el.appendChild(sec);
   });
   applyFilter();
 }
 function renderChannels(){
   document.getElementById('channelGrid').innerHTML=CHANNELS.map(function(c){
-    var foot=c[5]?'<a class="channel-link" href="'+c[5]+'" target="_blank" rel="noopener noreferrer">'+c[4]+'</a>':'<div class="soon">'+T[LANG].soon+'</div>';
-    return '<div class="channel"><h4>'+(LANG==='ko'?c[1]:c[0])+'</h4><p>'+(LANG==='ko'?c[3]:c[2])+'</p>'+foot+'</div>';
+    var inner='<h4>'+(LANG==='ko'?c[1]:c[0])+'</h4><p>'+(LANG==='ko'?c[3]:c[2])+'</p>';
+    if(c[5])return '<a class="channel" href="'+c[5]+'" target="_blank" rel="noopener noreferrer" aria-label="'+c[0]+' '+c[4]+'">'+inner+'<div class="handle">'+c[4]+' <span aria-hidden="true">↗</span></div></a>';
+    return '<div class="channel">'+inner+'<div class="soon">'+T[LANG].soon+'</div></div>';
   }).join('');
 }
 function setLang(l){
@@ -998,6 +1227,11 @@ function setLang(l){
   document.getElementById('lbClose').setAttribute('aria-label',T[l].lbClose);
   renderCats();renderFilters();renderWorks();renderChannels();renderHero();
   renderFilms(document.getElementById('homeFilms'));
+  if(typeof currentLbWork!=='undefined'&&currentLbWork&&document.getElementById('lb').classList.contains('on')){
+    applyLbColor(currentLbWork,currentLbColorIdx||0);
+    renderLbColors(currentLbWork,currentLbColorIdx||0);
+    renderLbStory(currentLbWork,currentLbColorIdx||0);
+  }
   if(currentSub)renderSub(currentSub);
   markPhotos();
 }
@@ -1073,16 +1307,17 @@ function renderSub(num){
     '<p class="sub-desc">'+c.desc[LANG]+'</p>'+
     (works.length?'':'<span class="stage">'+T[LANG].subSoon+'</span>')+'</div>';
   if(num==='1.1.1.1'){
-    /* The same five films as the home FILMS section, inside the
+    /* The same listed films as the home FILMS section, inside the
        category they belong to. */
-    html+='<div class="sub-sec"><div class="sub-sec-title">'+T[LANG].filmsH+' · '+FILMS.length+'</div>'+
+    html+='<div class="sub-sec"><div class="sub-sec-title">'+T[LANG].filmsH+' · '+listedFilms().length+'</div>'+
       '<div class="films-row" id="subFilms"></div>'+
       '<p class="films-hint">'+T[LANG].filmsHint+'</p></div>';
   }
   if(works.length){
     html+='<div class="sub-sec"><div class="sub-sec-title">'+T[LANG].subWorks+' · '+works.length+'</div>'+
       '<div class="works sub-works'+(works.length===1?' single':'')+'">'+works.map(function(w){
-        return '<article class="work" data-img="'+w.img+'"><div class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</div>'+
+        return '<article class="work" data-img="'+w.img+'" data-color-idx="0"><div class="ph"'+(w.light?' style="background:#eaeaea"':'')+'><img src="'+w.img+'" alt="'+w.title[LANG]+'" loading="lazy"'+(w.light?' style="object-fit:contain"':'')+'>'+playBadge(w)+'</div>'+
+          colorStripHTML(w)+
           '<div class="work-meta"><span class="work-code">'+w.code+'</span></div><h3>'+w.title[LANG]+'</h3><p>'+w.desc[LANG]+'</p><span class="stage">'+w.stage[LANG]+'</span></article>';
       }).join('')+'</div></div>';
   }else if(!kids.length){
@@ -1098,9 +1333,11 @@ function renderSub(num){
   el.innerHTML=html;
   renderFilms(document.getElementById('subFilms'));
   el.querySelectorAll('.work').forEach(function(a){
+    var w=WORKS.filter(function(x){return x.img===a.getAttribute('data-img');})[0];
+    if(!w)return;
+    if(w.colors)bindColorStrip(a,w,0,function(c,idx){applyCardColor(a,w,c,idx);});
     a.addEventListener('click',function(){
-      var w=WORKS.filter(function(x){return x.img===a.getAttribute('data-img');})[0];
-      if(w)openLb(w);
+      openLb(w,Number(a.dataset.colorIdx||0));
     });
   });
   markPhotos();
@@ -1189,32 +1426,72 @@ document.addEventListener('click',function(e){
   if(!langBox.contains(e.target))closeLang();
 });
 var lb=document.getElementById('lb');
+var currentLbWork=null;
+var currentLbColorIdx=0;
+/* STORY block under the image and films, only for a work that
+   carries a story. */
+function renderLbStory(w,colorIdx){
+  var box=document.getElementById('lbStory');
+  /* A story tied to the representative colour (the black shoe)
+     shows only while that colour is picked; a shared story (the
+     hats) shows for every colour. */
+  var repOnly=w&&w.storyRepOnly&&w.colors&&!w.colors[colorIdx||0].rep;
+  var story=w&&w.story&&!repOnly?w.story[LANG]:null;
+  box.innerHTML='';
+  if(!story){box.hidden=true;return;}
+  var label=document.createElement('p');
+  label.className='lb-story-label';
+  label.textContent='Story';
+  box.appendChild(label);
+  var h=document.createElement('h3');
+  h.textContent=story.title;
+  box.appendChild(h);
+  story.paras.forEach(function(text){
+    var p=document.createElement('p');
+    /* Only a short standalone question gets the large italic
+       treatment — not a full paragraph that ends in one. */
+    if(text.length<80&&(text.slice(-1)==='?'||text.slice(-1)==='？'))p.className='story-question';
+    p.textContent=text;
+    box.appendChild(p);
+  });
+  box.hidden=false;
+}
 /* Detail view: the large image, plus the work's related film(s) when
    it has any — beside the image on desktop, below it on phones.
-   Films start only when their play disc is tapped (with sound). */
-function openLb(w){
-  pauseAllFilms();
-  document.getElementById('lbImg').src=w.img;
-  document.getElementById('lbImg').alt=w.title[LANG];
-  document.getElementById('lbTitle').textContent=w.title[LANG];
-  document.getElementById('lbDesc').textContent=w.code+' — '+w.desc[LANG];
-  var films=workFilms(w);
+   Films start only when their play disc is tapped (with sound).
+   A work with other colours (the shoe, the gat) keeps its representative
+   image large here too, with the same small colour thumbnails
+   beneath it; the colour picked on the card carries in. */
+function applyLbColor(w,idx){
+  currentLbColorIdx=idx;
+  var c=w.colors?w.colors[idx]:null;
+  document.getElementById('lbImg').src=c?c.img:w.img;
+  document.getElementById('lbImg').alt=c?c.title[LANG]:w.title[LANG];
+  document.getElementById('lbTitle').textContent=c?c.title[LANG]:w.title[LANG];
+  document.getElementById('lbDesc').textContent=(c?c.code:w.code)+' — '+(c?c.desc[LANG]:w.desc[LANG]);
+  renderLbFilms(w,idx);
+  renderLbStory(w,idx);
+}
+function renderLbFilms(w,idx){
+  var films=workFilms(w,idx);
   lb.classList.toggle('has-films',films.length>0);
   document.getElementById('lbFilmsTitle').textContent=T[LANG].filmsH+(films.length>1?' · '+films.length:'');
   var row=document.getElementById('lbFilms');
   row.className='films-row count-'+films.length;
   renderFilms(row,films);
-  var storyBox=document.getElementById('lbStory');
-  lb.classList.toggle('has-story',!!w.story);
-  if(w.story){
-    storyBox.innerHTML='<div class="lb-story-label">Story</div><h3></h3>';
-    storyBox.querySelector('h3').textContent=w.story.title[LANG];
-    w.story.body[LANG].forEach(function(par){
-      var el=document.createElement('p');el.textContent=par;storyBox.appendChild(el);
-    });
-  }else{
-    storyBox.innerHTML='';
-  }
+}
+function renderLbColors(w,idx){
+  var box=document.getElementById('lbColors');
+  if(!w.colors){box.hidden=true;box.innerHTML='';box.className='color-strip';return;}
+  box.hidden=false;
+  box.outerHTML=colorStripHTML(w).replace('<div class="color-strip','<div id="lbColors" class="color-strip');
+  bindColorStrip(lb,w,idx,function(c,i){applyLbColor(w,i);});
+}
+function openLb(w,colorIdx){
+  currentLbWork=w;
+  pauseAllFilms();
+  applyLbColor(w,colorIdx||0);
+  renderLbColors(w,colorIdx||0);
   lb.scrollTop=0;
   lb.classList.add('on');document.body.style.overflow='hidden';
   document.getElementById('lbClose').focus();
