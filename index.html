@@ -666,6 +666,22 @@ var SUBCATS={
  "5.2":{name:{en:"Street · Exhibitions",ko:"거리 · 전시"},desc:{en:"Scenes from the street and exhibitions — where the next idea comes from.",ko:"거리와 전시에서 본 장면들. 다음 아이디어가 오는 자리입니다."}},
  "5.3":{name:{en:"Working with AI",ko:"AI 협업 기록"},desc:{en:"Where working with AI went wrong, where it was fixed, and what was learned each time.",ko:"AI와 협업하며 틀린 지점과 고친 지점, 그때마다 배운 것을 남깁니다."}}
 };
+/* Shared story for the jagae gat and fedora detail views. */
+var HAT_STORY={title:{en:"From Shoes to Hats",ko:"구두에서 모자로"},
+ body:{en:["This idea came from struggling with the jagae shoe.",
+           "Shoes bend and collide with every step. The more beautiful the mother-of-pearl, the more that movement becomes its greatest enemy. So what about a place that moves less?",
+           "A hat flexes and rubs far less than a shoe. Its broad, gentle surfaces let the mother-of-pearl pattern spread larger and in more varied ways. It is also easier to bring into reality than a shoe.",
+           "The traditional gat is usually black. But now it can take on other colours — cherry, white, yellow. When colour and the light of mother-of-pearl are laid over the gat's composed black, it gains an entirely different expression.",
+           "Its wide brim changes the angle of the light with the slightest movement of the head, so the mother-of-pearl keeps shifting. It is more captivating worn than captured in a single photograph.",
+           "The fedora is different again. Korean mother-of-pearl patterns enter a Western hat form, and East and West meet within a single object.",
+           "The imagination that stalled at the shoe comes a little closer to reality in the hat."],
+       ko:["자개 구두를 고민하다가 나온 아이디어다.",
+           "구두는 걸을 때마다 접히고 부딪힌다. 아름다운 자개일수록 그 움직임이 가장 큰 적이 된다. 그렇다면 움직임이 적은 곳은 어떨까.",
+           "모자는 구두보다 굴곡과 마찰이 적다. 넓고 완만한 면이 있어 자개 문양을 더 크게, 더 다양하게 펼칠 수 있다. 구두보다 현실로 만들기도 좋다.",
+           "전통 갓은 주로 검정이다. 하지만 이제는 체리, 흰색, 노랑처럼 여러 색으로 바꿀 수 있다. 검정 갓의 단정함 위에 색과 자개빛이 얹히면 전혀 다른 표정이 된다.",
+           "넓은 챙은 고개를 조금만 움직여도 빛을 받는 각도가 달라져 자개빛이 계속 변한다. 사진 한 장에 담기는 모습보다, 실제로 썼을 때 더 매력적인 이유다.",
+           "페도라는 또 다르다. 서양 모자의 형태에 한국 자개 문양이 들어가, 동서양이 한 물건 안에서 만난다.",
+           "구두에서 막혔던 상상이 모자에서는 조금 더 현실에 가까워진다."]}};
 var WORKS=[
  {img:"assets/jagae-first.webp",code:"1.1.1.1 · Jagae EP.01",cat:"shoes",light:true,films:["black","combined"],short:{en:"Jagae EP.01",ko:"자개 EP.01"},
   title:{en:"The First Jagae Shoe — Peony and Crane",ko:"첫 번째 자개 구두 — 모란과 학"},
@@ -714,12 +730,12 @@ var WORKS=[
   title:{en:"A Jagae Gat — Peony, Crane, and Waves",ko:"자개 갓 — 모란과 학, 파도"},
   desc:{en:"Mother-of-pearl laid over a traditional black gat. A peony blooms on the crown above a geometric band, while a crane crosses clouds and waves along the wide brim.",
         ko:"전통 검정 갓 위에 자개를 얹은 시안. 모자 몸통에는 모란이 피고 기하 문양 띠가 둘러지며, 넓은 챙 위로는 학이 구름과 파도를 가로지릅니다."},
-  stage:{en:"AI concept",ko:"AI 시안"}},
+  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY},
  {img:"assets/jagae-fedora.webp",code:"1.2.1.1 · Jagae — Fedora",cat:"hats",short:{en:"Fedora",ko:"페도라"},
   title:{en:"A Jagae Fedora — Crane over Waves",ko:"자개 페도라 — 파도 위의 학"},
   desc:{en:"The same jagae language on a black wool-felt fedora. A crane and clouds rise over waves on the crown, a geometric band circles the base, and a peony branch runs along the brim.",
         ko:"검정 울 펠트 페도라에 같은 자개 언어를 옮긴 시안. 몸통에는 파도 위로 학과 구름이 오르고, 기하 문양 띠가 밑을 두르며, 챙을 따라 모란 가지가 이어집니다."},
-  stage:{en:"AI concept",ko:"AI 시안"}},
+  stage:{en:"AI concept",ko:"AI 시안"},story:HAT_STORY},
  {img:"assets/m65.webp",code:"1.2.2 · M65 Hood",cat:"hats",short:{en:"M65 hood",ko:"M65 후드"},
   title:{en:"The M65 Front, Folded Open",ko:"열어젖힌 M65 앞섬"},
   desc:{en:"A detachable hood with its front panel folded open. Coyote fur stays only on the ruff behind the neck; the front panel is light beige nylon.",
