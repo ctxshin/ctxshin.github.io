@@ -113,6 +113,15 @@ html[lang="ko"] .hero-cap{letter-spacing:.08em}
 .hero-dot:hover span{background:rgba(20,20,20,.55)}
 .hero-dot.active span{background:rgba(20,20,20,.88);transform:scaleY(2)}
 .hero-dot:focus-visible{outline:1px solid rgba(20,20,20,.7);outline-offset:-8px}
+.hero-right.on-dark{background:#0a0a0a}
+.hero-right.on-dark .hero-cap{color:rgba(242,239,233,.8)}
+.hero-right.on-dark .hero-dot span{background:rgba(242,239,233,.35)}
+.hero-right.on-dark .hero-dot:hover span{background:rgba(242,239,233,.65)}
+.hero-right.on-dark .hero-dot.active span{background:rgba(242,239,233,.95)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#111}
+.hero-grid figure{position:relative;margin:0;overflow:hidden}
+.hero-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-grid figcaption{position:absolute;left:10px;bottom:8px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,239,233,.92);background:rgba(8,8,8,.5);border-radius:999px;padding:3px 9px 3px 11px}
 @media(max-width:860px){
   .hero{grid-template-columns:1fr}
   .hero-left{padding:202px 24px 8px}
@@ -483,12 +492,26 @@ html[lang="ko"] .lb-story p{font-size:15.5px}
     </div>
   </div>
   <div class="hero-right" id="heroRight" data-ai-mark="lg">
-    <img class="hero-slide active" src="assets/jagae-first.webp" data-alt="altHero" alt="The first jagae shoe concept: a mother-of-pearl peony on the toe of a black boot, a crane with clouds and waves at the heel">
-    <img class="hero-slide" src="assets/jagae-boot-fedora.webp" data-alt="altHero2" alt="A black boot and fedora with mother-of-pearl peonies, waves, medallions, and patterned bands" aria-hidden="true">
-    <p class="hero-cap in" id="heroCap">1.1.1.1 Jagae — The first shoe<br>AI concept, sample in progress</p>
+    <img class="hero-slide active" src="assets/jagae-cherry.webp" data-alt="altHero" alt="Cherry jagae boot with mother-of-pearl peony, crane, clouds, and waves">
+    <img class="hero-slide" src="assets/film-jagae-gat-male-poster.jpg" data-alt="altHero2" alt="Male model wearing a black jagae gat with mother-of-pearl pattern" aria-hidden="true">
+    <div class="hero-slide hero-grid" role="img" data-alt="altHero3" aria-label="Jagae boots in four colors: black, cherry, white, and yellow" aria-hidden="true">
+      <figure><img src="assets/jagae-first.webp" alt=""><figcaption>Black</figcaption></figure>
+      <figure><img src="assets/jagae-cherry.webp" alt=""><figcaption>Cherry</figcaption></figure>
+      <figure><img src="assets/jagae-white.webp" alt=""><figcaption>White</figcaption></figure>
+      <figure><img src="assets/jagae-yellow.webp" alt=""><figcaption>Yellow</figcaption></figure>
+    </div>
+    <div class="hero-slide hero-grid" role="img" data-alt="altHero4" aria-label="Jagae gat in four colors: black, cherry, white, and yellow" aria-hidden="true">
+      <figure><img src="assets/jagae-gat.webp" alt=""><figcaption>Black</figcaption></figure>
+      <figure><img src="assets/jagae-gat-cherry.webp" alt=""><figcaption>Cherry</figcaption></figure>
+      <figure><img src="assets/jagae-gat-white.webp" alt=""><figcaption>White</figcaption></figure>
+      <figure><img src="assets/jagae-gat-yellow.webp" alt=""><figcaption>Yellow</figcaption></figure>
+    </div>
+    <p class="hero-cap in" id="heroCap">1.1.1.1 Jagae — Cherry boot<br>Mother-of-pearl, reimagined · AI concept</p>
     <div class="hero-switch" id="heroSwitch" role="group" aria-label="Representative images">
-      <button class="hero-dot active" type="button" data-hero-slide="0" aria-label="Show the first jagae shoe" aria-current="true"><span></span></button>
-      <button class="hero-dot" type="button" data-hero-slide="1" aria-label="Show the jagae boot and fedora"><span></span></button>
+      <button class="hero-dot active" type="button" data-hero-slide="0" aria-label="Show the cherry jagae boot" aria-current="true"><span></span></button>
+      <button class="hero-dot" type="button" data-hero-slide="1" aria-label="Show the black jagae gat worn by a model"><span></span></button>
+      <button class="hero-dot" type="button" data-hero-slide="2" aria-label="Show jagae boots in four colors"><span></span></button>
+      <button class="hero-dot" type="button" data-hero-slide="3" aria-label="Show jagae gat in four colors"><span></span></button>
     </div>
   </div>
 </header>
@@ -620,17 +643,23 @@ en:{
   langHead:"Language",langLabel:"Language",
   altSymbol:"context.shin symbol",
   altLockup:"Mother-of-pearl C and S symbol, context.shin",
-  altHero:"The first jagae shoe concept: a mother-of-pearl peony on the toe of a black boot, a crane with clouds and waves at the heel",
-  altHero2:"A black boot and fedora with mother-of-pearl peonies, waves, medallions, and patterned bands",
+  altHero:"Cherry jagae boot with mother-of-pearl peony, crane, clouds, and waves",
+  altHero2:"Male model wearing a black jagae gat with mother-of-pearl pattern",
+  altHero3:"Jagae boots in four colors: black, cherry, white, and yellow",
+  altHero4:"Jagae gat in four colors: black, cherry, white, and yellow",
   heroH1:"By intention,<br><em>revealed in movement.</em>",
   heroSub:"Designing with AI and proving each idea with real samples — a record of ideas becoming real.",
   fields:"Design · AI · Fashion · Performance",
   ctaWorks:"View designs",ctaMap:"Categories",
-  heroCap:"1.1.1.1 Jagae — The first shoe<br>AI concept, sample in progress",
-  heroCap2:"1.1.1.1 · 1.2.1.2 Jagae — Boot &amp; Fedora<br>Medallion × patterned band, AI concept",
+  heroCap:"1.1.1.1 Jagae — Cherry boot<br>Mother-of-pearl, reimagined · AI concept",
+  heroCap2:"1.2.1.1 Jagae — Black gat<br>Mother-of-pearl, reimagined · AI concept",
+  heroCap3:"1.1.1.1 Jagae boots — Four colors<br>Black · Cherry · White · Yellow",
+  heroCap4:"1.2.1.1 Jagae gat — Four colors<br>Black · Cherry · White · Yellow",
   heroSwitchLabel:"Representative images",
-  heroSlide1:"Show the first jagae shoe",
-  heroSlide2:"Show the jagae boot and fedora",
+  heroSlide1:"Show the cherry jagae boot",
+  heroSlide2:"Show the black jagae gat worn by a model",
+  heroSlide3:"Show jagae boots in four colors",
+  heroSlide4:"Show jagae gat in four colors",
   mapH:"Categories",mapSide:"Categories 1–5",
   mapLede:"Every piece of work at context.shin is filed under a number. <strong>From design and concept proposals to people, movement, and context</strong> — open a number to unfold the map.",
   worksH:"Designs",worksSide:"Four studies",
@@ -672,17 +701,23 @@ ko:{
   langHead:"언어",langLabel:"언어 선택",
   altSymbol:"context.shin 심볼",
   altLockup:"자개 재질의 C와 S 심볼, context.shin",
-  altHero:"검정 부츠 앞코에 자개 모란, 뒤꿈치에 학과 구름·파도 문양을 얹은 첫 번째 자개 구두 시안",
-  altHero2:"자개 모란과 파도, 메달리온, 문양 밴드를 얹은 검정 부츠와 페도라 시안",
+  altHero:"자개 모란과 학, 구름·파도 문양을 얹은 체리 자개 부츠",
+  altHero2:"자개 문양 검정 갓을 쓴 남성 모델",
+  altHero3:"검정·체리·흰색·노랑 네 가지 색상 자개 구두",
+  altHero4:"검정·체리·흰색·노랑 네 가지 색상 자개 갓",
   heroH1:"의념으로,<br><em>움직임으로 드러낸다.</em>",
   heroSub:"AI와 함께 디자인하고 실제 샘플로 검증하는 과정 — 아이디어가 실물이 되어가는 기록.",
   fields:"디자인 · AI · 패션 · 공연",
   ctaWorks:"대표 디자인 보기",ctaMap:"카테고리 지도",
-  heroCap:"1.1.1.1 자개 — 첫 번째 구두<br>AI 시안, 샘플 검증 중",
-  heroCap2:"1.1.1.1 · 1.2.1.2 자개 — 부츠와 페도라<br>메달리온 × 문양 밴드, AI 시안",
+  heroCap:"1.1.1.1 자개 — 체리 부츠<br>다시 상상한 자개 · AI 시안",
+  heroCap2:"1.2.1.1 자개 — 검정 갓<br>다시 상상한 자개 · AI 시안",
+  heroCap3:"1.1.1.1 자개 구두 — 네 가지 색상<br>검정 · 체리 · 흰색 · 노랑",
+  heroCap4:"1.2.1.1 자개 갓 — 네 가지 색상<br>검정 · 체리 · 흰색 · 노랑",
   heroSwitchLabel:"대표 이미지",
-  heroSlide1:"첫 번째 자개 구두 보기",
-  heroSlide2:"자개 부츠와 페도라 보기",
+  heroSlide1:"체리 자개 구두 보기",
+  heroSlide2:"검정 자개 갓 착용 보기",
+  heroSlide3:"네 가지 색상 자개 구두 보기",
+  heroSlide4:"네 가지 색상 자개 갓 보기",
   mapH:"카테고리",mapSide:"카테고리 1–5",
   mapLede:"context.shin의 모든 작업은 번호를 달고 쌓입니다. <strong>디자인과 컨셉트 제안에서 시작해 사람, 움직임, 맥락으로</strong> — 번호를 눌러 지도를 펼쳐 보세요.",
   worksH:"디자인",worksSide:"네 가지 시안",
@@ -1074,8 +1109,9 @@ function renderHero(){
     if(active)img.removeAttribute('aria-hidden');
     else img.setAttribute('aria-hidden','true');
   });
+  document.getElementById('heroRight').classList.toggle('on-dark',heroIndex===1||heroIndex===3);
   var cap=document.getElementById('heroCap');
-  cap.innerHTML=T[LANG][heroIndex===0?'heroCap':'heroCap2'];
+  cap.innerHTML=T[LANG][['heroCap','heroCap2','heroCap3','heroCap4'][heroIndex]];
   cap.classList.remove('in');
   void cap.offsetWidth;
   cap.classList.add('in');
@@ -1083,7 +1119,7 @@ function renderHero(){
   document.querySelectorAll('.hero-dot').forEach(function(dot,i){
     var active=i===heroIndex;
     dot.classList.toggle('active',active);
-    dot.setAttribute('aria-label',T[LANG][i===0?'heroSlide1':'heroSlide2']);
+    dot.setAttribute('aria-label',T[LANG][['heroSlide1','heroSlide2','heroSlide3','heroSlide4'][i]]);
     if(active)dot.setAttribute('aria-current','true');
     else dot.removeAttribute('aria-current');
   });
@@ -1095,7 +1131,7 @@ function startHeroTimer(){
   stopHeroTimer();
   if(heroPaused||heroReduced.matches||document.hidden||currentPage!=='home')return;
   heroTimer=setTimeout(function(){
-    heroIndex=(heroIndex+1)%2;
+    heroIndex=(heroIndex+1)%document.querySelectorAll('.hero-slide').length;
     renderHero();
     startHeroTimer();
   },6000);
@@ -1268,7 +1304,7 @@ function setLang(l){
   });
   document.querySelectorAll('[data-alt]').forEach(function(el){
     var k=el.getAttribute('data-alt');
-    if(T[l][k])el.alt=T[l][k];
+    if(T[l][k]){el.alt=T[l][k];if(el.getAttribute('role')==='img')el.setAttribute('aria-label',T[l][k]);}
   });
   document.getElementById('langCur').textContent=(l==='ko'?'KO':'EN');
   document.getElementById('langBtn').setAttribute('aria-label',T[l].langLabel);
