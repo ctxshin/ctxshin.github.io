@@ -413,6 +413,9 @@ html[lang="ko"] .lb-story p{font-size:15.5px}
 .film-card.featured .film-ph{border-color:rgba(217,200,189,.55)}
 .film-ph{aspect-ratio:9/16;background:#050505;overflow:hidden;border:1px solid var(--line)}
 .film-ph video{width:100%;height:100%;object-fit:cover;display:block}
+.film-ph iframe{width:100%;height:100%;border:0;display:block;background:#000}
+.film-tiktok{display:inline-block;margin-top:4px;font-size:12px;color:var(--faint);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.film-tiktok:hover{color:var(--ink)}
 .film-play{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.38));border:0;cursor:pointer;color:var(--ink);font:inherit}
 .film-play .disc{width:58px;height:58px;border-radius:50%;border:1px solid rgba(242,239,233,.55);background:rgba(5,5,5,.45);backdrop-filter:blur(4px);display:grid;place-items:center;transition:.25s}
 .film-play .tri{width:0;height:0;border-left:13px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px;transition:.25s}
@@ -616,7 +619,7 @@ en:{
   filmsH:"Films",filmsSide:"Jagae EP.01 · Six films",
   filmsHint:"Swipe sideways for all six films",
   filmsCatLink:"1.1.1.1 Jagae — view in its category",
-  filmPlay:"Play with sound: ",filmSec:"8 sec",
+  filmPlay:"Play with sound: ",filmSec:"8 sec",filmTikTok:"Watch on TikTok",
   langHead:"Language",langLabel:"Language",
   altSymbol:"context.shin symbol",
   altLockup:"Mother-of-pearl C and S symbol, context.shin",
@@ -668,7 +671,7 @@ ko:{
   filmsH:"영상",filmsSide:"자개 EP.01 · 영상 여섯 개",
   filmsHint:"옆으로 넘기면 여섯 영상을 모두 볼 수 있습니다",
   filmsCatLink:"1.1.1.1 자개 카테고리에서 보기",
-  filmPlay:"소리와 함께 재생: ",filmSec:"8초",
+  filmPlay:"소리와 함께 재생: ",filmSec:"8초",filmTikTok:"틱톡에서 보기",
   langHead:"언어",langLabel:"언어 선택",
   altSymbol:"context.shin 심볼",
   altLockup:"자개 재질의 C와 S 심볼, context.shin",
@@ -912,7 +915,7 @@ function filterName(cat){
    the AI CONCEPT mark are burned into every film. A work's or
    colour's `films` list names its films by id. */
 var FILMS=[
- {id:"black",src:"assets/film-jagae-black.mp4",poster:"assets/film-jagae-black-poster.jpg",code:"1.1.1.1 · Black",
+ {id:"black",tiktok:"7724682191136951559",src:"assets/film-jagae-black.mp4",poster:"assets/film-jagae-black-poster.jpg",code:"1.1.1.1 · Black",
   dur:{en:"8 sec",ko:"8초"},title:{en:"The Black Jagae Boot",ko:"검정 자개 부츠"}},
  {id:"cherry",src:"assets/film-jagae-cherry.mp4",poster:"assets/film-jagae-cherry-poster.jpg",code:"1.1.1.1 · Cherry",
   dur:{en:"8 sec",ko:"8초"},title:{en:"The Cherry Jagae Boot",ko:"체리색 자개 부츠"}},
@@ -1027,14 +1030,20 @@ function renderFilms(el,list){
   if(!el)return;
   el.querySelectorAll('video').forEach(function(v){v.pause();});
   el.innerHTML=(list||listedFilms()).map(function(f){
-    return '<article class="film-card'+(f.featured?' featured':'')+'"><div class="ph film-ph">'+
-      '<video src="'+f.src+'" poster="'+f.poster+'" preload="none" playsinline aria-label="'+f.title[LANG]+'"></video>'+
-      '<button type="button" class="film-play" aria-label="'+T[LANG].filmPlay+f.title[LANG]+'"><span class="disc" aria-hidden="true"><span class="tri"></span></span></button></div>'+
+    var media=f.tiktok
+      ? '<iframe src="https://www.tiktok.com/player/v1/'+f.tiktok+'?rel=0" title="'+f.title[LANG]+'" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>'
+      : '<video src="'+f.src+'" poster="'+f.poster+'" preload="none" playsinline aria-label="'+f.title[LANG]+'"></video>'+
+        '<button type="button" class="film-play" aria-label="'+T[LANG].filmPlay+f.title[LANG]+'"><span class="disc" aria-hidden="true"><span class="tri"></span></span></button>';
+    var link=f.tiktok
+      ? '<a class="film-tiktok" href="https://www.tiktok.com/@context.shin/video/'+f.tiktok+'" target="_blank" rel="noopener">'+T[LANG].filmTikTok+'</a>'
+      : '';
+    return '<article class="film-card'+(f.featured?' featured':'')+'"><div class="ph film-ph">'+media+'</div>'+
       '<div class="film-meta"><span class="work-code">'+f.code+'</span><span class="film-dur">'+f.dur[LANG]+'</span></div>'+
-      '<h3>'+f.title[LANG]+'</h3></article>';
+      '<h3>'+f.title[LANG]+'</h3>'+link+'</article>';
   }).join('');
   el.querySelectorAll('.film-card').forEach(function(card){
     var video=card.querySelector('video');
+    if(!video)return;
     card.querySelector('.film-play').addEventListener('click',function(){
       pauseAllFilms(video);
       video.muted=false;
